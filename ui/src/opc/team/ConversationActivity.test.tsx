@@ -85,4 +85,22 @@ describe("ConversationActivity thinking summary", () => {
     expect(text).not.toContain("思考摘要");
     expect(text).not.toContain("RAW_DETAIL_THOUGHT");
   });
+
+  it("shows the latest reasoning headline in the title while running", () => {
+    const entries: TranscriptEntry[] = [
+      { kind: "thinking", ts: "2026-12-03T09:00:05.000Z", text: "**正在评估现有搜索路径**", delta: true },
+      { kind: "thinking", ts: "2026-12-03T09:00:08.000Z", text: "**正在核对公开数据**", delta: true },
+    ];
+    const text = render(entries, makeRun({ status: "running", finishedAt: null }));
+    expect(text).toContain("执行过程 · 正在核对公开数据");
+  });
+
+  it("uses the run status label when the run is not active", () => {
+    const entries: TranscriptEntry[] = [
+      { kind: "thinking", ts: "2026-12-03T09:00:05.000Z", text: "**正在评估现有搜索路径**", delta: true },
+    ];
+    const text = render(entries, makeRun({ status: "succeeded" }));
+    expect(text).toContain("执行过程 · 本轮运行结束");
+    expect(text).not.toContain("执行过程 · 正在评估");
+  });
 });

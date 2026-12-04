@@ -4,6 +4,7 @@ import type { TranscriptEntry } from "@/adapters";
 import type { RunForIssue } from "@/api/activity";
 import type { OpcChatReply } from "@paperclipai/shared";
 import { TaskChatReasoningSummary } from "@/components/task-chat/TaskChatReasoningSummary";
+import { latestReasoningHeadline } from "@/components/task-chat/reasoning-summary";
 import { toolActivityPresentation, type ToolFamily, type ToolIcon } from "@/components/task-chat/tool-taxonomy";
 import { useLiveRunTranscripts } from "@/components/transcript/useLiveRunTranscripts";
 import { useNativeRunTranscripts } from "@/components/transcript/useNativeRunTranscripts";
@@ -44,6 +45,7 @@ type Step = { id: string; label: string; icon: ToolIcon; state: "running" | "don
 export function activityDetails(entries: readonly TranscriptEntry[]) {
   const steps = new Map<string, Step>();
   const summaries = new Map<string, string>();
+  let lastHeadline: string | null = null;
   for (const entry of entries) {
     if (entry.kind === "tool_call") {
       const id = entry.toolUseId ?? `${entry.ts}:${entry.name}`;
@@ -65,12 +67,20 @@ export function activityDetails(entries: readonly TranscriptEntry[]) {
       // "detail" is excluded — provider raw chain-of-thought is intentionally
       // not shown. Requiring exactly "summary" used to drop everything else.
       if (!entry.text) continue; // skip lifecycle-only (started/completed) entries
+      // Extract per-entry: delta chunks concatenate without separators, so a
+      // single combined string would merge adjacent headlines into one.
+      const entryHeadline = latestReasoningHeadline(entry.text);
+      if (entryHeadline) lastHeadline = entryHeadline;
       const id = entry.itemId ?? (entry.delta ? "summary" : entry.ts);
       const previous = summaries.get(id) ?? "";
       summaries.set(id, (entry.delta ? previous + entry.text : entry.text || previous).slice(0, 3000));
     }
   }
-  return { steps: [...steps.values()], summary: [...summaries.values()].join("\n\n").trim().slice(0, 3000) };
+  const summary = [...summaries.values()].join("\n\n").trim().slice(0, 3000);
+  // Surface the newest provider-authored reasoning headline so the collapsed
+  // activity title shows live progress even when the model streams few tokens
+  // (e.g. gpt-6-luna). Raw "detail" reasoning is never collected above.
+  return { steps: [...steps.values()], summary, headline: lastHeadline };
 }
 
 function progressDuration(run: RunForIssue) {
@@ -121,12 +131,14 @@ export function ChatReplyActivity({ reply, name }: { reply: OpcChatReply; name: 
 }
 
 export function ConversationActivity({ run, entries }: { run: RunForIssue; entries: readonly TranscriptEntry[] }) {
-  const { steps, summary } = useMemo(() => activityDetails(entries), [entries]);
+  const { steps, summary, headline } = useMemo(() => activityDetails(entries), [entries]);
   const detached = run.status === "running" && run.errorCode === "process_detached";
   const active = isActiveChatRun(run) && !detached;
   const current = active ? steps.findLast(step => step.state === "running") : undefined;
   const status = detached ? "执行中断" : runLabels[run.status] ?? "已结束";
-  const label = `执行过程 · ${current ? "正在" + current.label : status}`;
+  // Prefer the live reasoning headline over a generic step label while running.
+  const progress = active ? (headline ?? (current ? "正在" + current.label : undefined)) : undefined;
+  const label = `执行过程 · ${progress ?? status}`;
   const Icon = run.status === "queued" ? Clock3 : active ? LoaderCircle : run.status === "succeeded" ? Check : CircleAlert;
   const duration = progressDuration(run);
   const heading = <><Icon className={active && run.status === "running" ? "tm-spin" : undefined} size={14} aria-hidden />
