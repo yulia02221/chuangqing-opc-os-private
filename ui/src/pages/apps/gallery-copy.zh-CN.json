@@ -1,0 +1,338 @@
+{
+  "agentmail": {
+    "original": "Give agents email inboxes and handle each conversation as a task.",
+    "summary": "为员工分配电子邮箱，并将每段邮件对话关联到任务。"
+  },
+  "zapier": {
+    "original": "Reach thousands of apps through your Zapier account.",
+    "summary": "通过 Zapier 账户使用已连接的应用。"
+  },
+  "arcade": {
+    "original": "Use the tools exposed by your Arcade MCP connection.",
+    "summary": "使用 Arcade 连接提供的工具。"
+  },
+  "executor": {
+    "original": "Use the tools exposed by your Executor MCP connection.",
+    "summary": "使用 Executor 连接提供的工具。"
+  },
+  "railway": {
+    "original": "Inspect services and logs, deploy applications, and run commands in your Railway containers.",
+    "summary": "查看服务与日志、部署应用，或在 Railway 容器中执行命令。"
+  },
+  "github": {
+    "original": "Give agents access to GitHub repositories, issues, and pull requests.",
+    "summary": "让员工访问 GitHub 仓库、议题与合并请求。"
+  },
+  "github-code-review-bot": {
+    "original": "Have an agent review pull requests and respond to GitHub mentions.",
+    "summary": "让员工审阅合并请求并回复 GitHub 提及。"
+  },
+  "slack": {
+    "original": "Give agents Slack tools or let people start and continue Paperclip work from Slack.",
+    "summary": "在 Slack 中启动和跟进工作，或为员工提供 Slack 工具。"
+  },
+  "microsoft-teams": {
+    "original": "Let people start and continue Paperclip work with an agent from Microsoft Teams.",
+    "summary": "通过 Microsoft Teams 启动和跟进员工的工作。"
+  },
+  "imessage-photon": {
+    "original": "Message a Paperclip agent from Apple Messages using Photon Cloud. Pro supports DMs; dedicated lines also support groups.",
+    "summary": "使用 Photon Cloud 在 Apple 信息中联系员工。个人消息及群组支持取决于线路。"
+  },
+  "telegram": {
+    "original": "Let people start and continue Paperclip work with an agent from Telegram.",
+    "summary": "通过 Telegram 启动和跟进员工工作。"
+  },
+  "discord": {
+    "original": "Let people start and continue Paperclip work with an agent from Discord.",
+    "summary": "通过 Discord 启动和跟进员工工作。"
+  },
+  "notion": {
+    "original": "Read and update pages in your Notion workspace.",
+    "summary": "读取和更新 Notion 工作区中的页面。"
+  },
+  "posthog": {
+    "original": "Analyze product usage, errors, feature flags, and experiments with PostHog's hosted MCP server.",
+    "summary": "分析产品使用情况、错误、功能开关和实验。"
+  },
+  "linear": {
+    "original": "Create, update, and read Linear issues.",
+    "summary": "创建、更新和查看 Linear 工单。"
+  },
+  "context7": {
+    "original": "Search public library documentation and retrieve current code examples.",
+    "summary": "检索公开的软件库文档和当前代码示例。"
+  },
+  "shopify": {
+    "original": "Search a store's products and policies, and manage shopping carts.",
+    "summary": "搜索店铺商品与政策，并管理购物车。"
+  },
+  "composio": {
+    "original": "Discover and use connected apps through Composio Connect.",
+    "summary": "通过 Composio Connect 发现和使用已连接的应用。"
+  },
+  "sentry": {
+    "original": "Investigate errors, releases, and production issues.",
+    "summary": "排查错误、发布异常和线上问题。"
+  },
+  "vercel": {
+    "original": "Deploy websites and configure projects, environment variables, and domains in your Vercel team.",
+    "summary": "部署网站，管理项目、环境变量和域名。"
+  },
+  "enterpret": {
+    "original": "Ask questions about your customer feedback and pull verbatim quotes with citations.",
+    "summary": "查询客户反馈，检索带有出处的原文。"
+  },
+  "anthropic": {
+    "original": "Connect to Claude with Anthropic.",
+    "summary": "通过 Anthropic 接入 Claude。"
+  },
+  "browser-use-cloud": {
+    "original": "Delegate browser tasks and watch them live in Paperclip.",
+    "summary": "委派浏览器任务，并实时查看运行过程。"
+  },
+  "jira": {
+    "original": "Connect Jira's provider-hosted MCP server.",
+    "summary": "连接 Jira 提供的托管服务。"
+  },
+  "airtable": {
+    "original": "Connect Airtable's provider-hosted MCP server.",
+    "summary": "连接 Airtable 提供的托管服务。"
+  },
+  "bitly": {
+    "original": "Connect Bitly's provider-hosted MCP server.",
+    "summary": "连接 Bitly 提供的托管服务。"
+  },
+  "cloudflare": {
+    "original": "Connect Cloudflare's provider-hosted MCP server.",
+    "summary": "连接 Cloudflare 提供的托管服务。"
+  },
+  "cloudinary": {
+    "original": "Connect Cloudinary's provider-hosted MCP server.",
+    "summary": "连接 Cloudinary 提供的托管服务。"
+  },
+  "hugging-face": {
+    "original": "Connect Hugging Face's provider-hosted MCP server.",
+    "summary": "连接 Hugging Face 提供的托管服务。"
+  },
+  "make": {
+    "original": "Connect Make's provider-hosted MCP server.",
+    "summary": "连接 Make 提供的托管服务。"
+  },
+  "miro": {
+    "original": "Connect Miro's provider-hosted MCP server.",
+    "summary": "连接 Miro 提供的托管服务。"
+  },
+  "netlify": {
+    "original": "Connect Netlify's provider-hosted MCP server.",
+    "summary": "连接 Netlify 提供的托管服务。"
+  },
+  "resend": {
+    "original": "Connect Resend's provider-hosted MCP server.",
+    "summary": "连接 Resend 提供的托管服务。"
+  },
+  "todoist": {
+    "original": "Connect Todoist's provider-hosted MCP server.",
+    "summary": "连接 Todoist 提供的托管服务。"
+  },
+  "webflow": {
+    "original": "Connect Webflow's provider-hosted MCP server.",
+    "summary": "连接 Webflow 提供的托管服务。"
+  },
+  "wix": {
+    "original": "Connect Wix's provider-hosted MCP server.",
+    "summary": "连接 Wix 提供的托管服务。"
+  },
+  "clickhouse": {
+    "original": "Connect ClickHouse's provider-hosted MCP server.",
+    "summary": "连接 ClickHouse 提供的托管服务。"
+  },
+  "mixpanel": {
+    "original": "Connect Mixpanel's provider-hosted MCP server.",
+    "summary": "连接 Mixpanel 提供的托管服务。"
+  },
+  "postman": {
+    "original": "Connect Postman's provider-hosted MCP server.",
+    "summary": "连接 Postman 提供的托管服务。"
+  },
+  "stripe": {
+    "original": "Connect Stripe's provider-hosted MCP server.",
+    "summary": "连接 Stripe 提供的托管服务。"
+  },
+  "supabase": {
+    "original": "Create Supabase projects, deploy Edge Functions, manage databases, and configure application authentication and APIs.",
+    "summary": "创建项目、部署边缘函数，并管理数据库与身份验证。"
+  },
+  "asana": {
+    "original": "Connect Asana's provider-hosted MCP server.",
+    "summary": "连接 Asana 提供的托管服务。"
+  },
+  "box": {
+    "original": "Connect Box's provider-hosted MCP server.",
+    "summary": "连接 Box 提供的托管服务。"
+  },
+  "pagerduty": {
+    "original": "Connect PagerDuty's provider-hosted MCP server.",
+    "summary": "连接 PagerDuty 提供的托管服务。"
+  },
+  "youcom": {
+    "original": "Connect You.com's provider-hosted MCP server.",
+    "summary": "连接 You.com 提供的托管服务。"
+  },
+  "fireflies": {
+    "original": "Search meeting transcripts, read summaries and action items, and connect meeting-ready routines.",
+    "summary": "搜索会议记录，读取摘要、待办及会议相关例行任务。"
+  },
+  "neon": {
+    "original": "Manage Postgres projects and branches, run SQL, and inspect schemas in Neon.",
+    "summary": "管理 Postgres 项目和分支，运行 SQL 并查看数据结构。"
+  },
+  "superagent": {
+    "original": "Review security findings, start red-team reports, and score content and packages before agents trust them.",
+    "summary": "查阅安全检查结果，对内容与软件包进行风险评估。"
+  },
+  "telem": {
+    "original": "Search the web and read pages across many search providers with one API key.",
+    "summary": "使用一组凭证通过多个搜索服务检索网页。"
+  },
+  "gauge": {
+    "original": "Track how AI answers mention your brand, research keywords and traffic, and run content workflows.",
+    "summary": "跟踪 AI 回答中的品牌提及、研究关键词和流量并运行内容工作流。"
+  },
+  "tavily": {
+    "original": "Search the public web and extract page content with Tavily’s hosted MCP server.",
+    "summary": "使用 Tavily 搜索公开网页并提取内容。"
+  },
+  "calendly": {
+    "original": "Review Calendly event types and availability, and use supported scheduling actions.",
+    "summary": "查看会议类型和空闲时间，并使用支持的预约操作。"
+  },
+  "exa": {
+    "original": "Search the public web and read source pages with Exa.",
+    "summary": "搜索公开网页并读取原始页面。"
+  },
+  "firecrawl": {
+    "original": "Search, scrape, and parse public web pages with Firecrawl.",
+    "summary": "搜索、采集和解析公开网页。"
+  },
+  "parallel-search": {
+    "original": "Search the public web and extract source pages with Parallel.",
+    "summary": "使用 Parallel 搜索网页和提取来源内容。"
+  },
+  "windsor-ai": {
+    "original": "Query connected marketing, analytics, CRM, and warehouse data through Windsor.ai.",
+    "summary": "查询经授权的营销、分析、CRM 和数据仓库记录。"
+  },
+  "gsc-wizard": {
+    "original": "Read Google Search Console, Bing Webmaster, and analytics data for connected properties.",
+    "summary": "读取已连接网站的搜索表现及分析数据。"
+  },
+  "ditto": {
+    "original": "Search and reuse approved product copy, follow your style guide, and edit and translate text.",
+    "summary": "复用已批准的文案，按品牌风格编辑和翻译文本。"
+  },
+  "braintrust": {
+    "original": "Explore AI traces, manage evaluation datasets and scorers, and run Braintrust evaluations.",
+    "summary": "查看 AI 调用记录，管理评估数据集和评分器并执行评估。"
+  },
+  "circleback": {
+    "original": "Search meeting notes, transcripts, action items, calendar events and emails, and show meetings as cards in chat.",
+    "summary": "检索会议笔记、文字稿、待办、日历和邮件。"
+  },
+  "gmail": {
+    "original": "Search and read Gmail messages and create drafts without enabling mail sending.",
+    "summary": "检索和阅读 Gmail 邮件并创建草稿。"
+  },
+  "google-drive": {
+    "original": "Search, read, create, and copy files in Google Drive.",
+    "summary": "搜索、阅读、创建和复制 Google 云端硬盘文件。"
+  },
+  "google-docs": {
+    "original": "Read and update Google Docs documents.",
+    "summary": "阅读和更新 Google 文档。"
+  },
+  "google-sheets": {
+    "original": "Read and update Google Sheets spreadsheets.",
+    "summary": "阅读和更新 Google 表格。"
+  },
+  "google-slides": {
+    "original": "Read and update Google Slides presentations.",
+    "summary": "阅读和更新 Google 幻灯片。"
+  },
+  "google-calendar": {
+    "original": "Read calendars and manage Google Calendar events.",
+    "summary": "查看日历并管理日程。"
+  },
+  "google-chat": {
+    "original": "Search and read Google Chat conversations and send messages.",
+    "summary": "检索、阅读 Google Chat 对话并发送消息。"
+  },
+  "google-people": {
+    "original": "Search contacts and directory profiles with the Google People API.",
+    "summary": "通过 Google People API 查找联系人及目录资料。"
+  },
+  "google-workspace-search": {
+    "original": "Search Gmail, Drive, Calendar, and Chat through one read-only Google Workspace search tool.",
+    "summary": "使用统一的只读工具检索 Gmail、云端硬盘、日历和聊天。"
+  },
+  "openai": {
+    "original": "Connect OpenAI accounts for your agents.",
+    "summary": "为员工连接 OpenAI 账户。"
+  },
+  "openrouter": {
+    "original": "Connect OpenRouter accounts for your agents.",
+    "summary": "为员工连接 OpenRouter 账户。"
+  },
+  "xai": {
+    "original": "Connect Grok accounts for your agents.",
+    "summary": "为员工连接 Grok 账户。"
+  },
+  "antigravity": {
+    "original": "Connect Antigravity accounts or Gemini API keys for your agents.",
+    "summary": "接入 Antigravity 账户或 Gemini API 密钥。"
+  },
+  "bedrock": {
+    "original": "Use Claude through Amazon Bedrock with a Bedrock API key and AWS region.",
+    "summary": "通过 Amazon Bedrock 使用 Claude，需提供密钥及 AWS 区域。"
+  },
+  "responses-api": {
+    "original": "Connect any compatible harness to an OpenAI Responses-compatible provider or gateway, including Emissary.",
+    "summary": "连接兼容 OpenAI Responses API 的服务或网关。"
+  },
+  "messages-api": {
+    "original": "Connect any compatible harness to an Anthropic Messages-compatible provider or gateway.",
+    "summary": "连接兼容 Anthropic Messages API 的服务或网关。"
+  },
+  "chat-completions-api": {
+    "original": "Connect any compatible harness to a Chat Completions-compatible provider or gateway.",
+    "summary": "连接兼容 Chat Completions API 的服务或网关。"
+  },
+  "local": {
+    "original": "Use a local model server in the agent’s execution environment.",
+    "summary": "使用员工执行环境中的本地模型服务。"
+  },
+  "1password": {
+    "original": "Read and manage items and secrets in the vaults you authorize.",
+    "summary": "读取并管理获授权的密码库条目与机密信息。"
+  },
+  "aws": {
+    "original": "Let agents work in an AWS account through AWS's hosted MCP server, with short-lived credentials made for each connection.",
+    "summary": "以限时凭证授权员工访问 AWS 账户。"
+  },
+  "daytona": {
+    "original": "Manage Daytona sandboxes, files, commands, Git, snapshots, volumes, and account resources.",
+    "summary": "管理 Daytona 沙箱中的文件、命令、Git、快照与存储卷。"
+  },
+  "github-copilot": {
+    "original": "Run GitHub Copilot agents with your Copilot account.",
+    "summary": "使用已授权的 GitHub Copilot 账户运行员工。"
+  },
+  "unikraft": {
+    "original": "Manage Unikraft Cloud instances, services, volumes, images, certificates, autoscaling, and sandbox commands and files.",
+    "summary": "管理云实例、服务、存储卷、证书和沙箱。"
+  },
+  "speko": {
+    "original": "Talk with a Paperclip agent through an experimental hosted voice connection.",
+    "summary": "使用实验性语音连接与员工对话。"
+  }
+}

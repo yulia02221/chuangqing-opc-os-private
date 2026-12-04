@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日任务 · 创擎 OPC OS</title>
+<link rel="stylesheet" href="./theme.css?v=daily-delegation">
+</head>
+<body>
+<div class="app">
+  <!-- ============ 顶栏 ============ -->
+  <header class="topbar">
+    <div class="taskflow-heading">
+      <h2 id="greetLine">周期任务</h2>
+      <p id="greetDate"></p>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn ghost" id="quickGoalBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>
+        新建目标
+      </button>
+      <button class="btn" id="quickTaskBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        新建任务
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- ① 今日概览 -->
+    <div class="stat-row" aria-label="任务概况">
+          <div class="card stat-card">
+            <div class="stat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11.5l2.5 2.5L16 8.5"/><rect x="3.5" y="4" width="17" height="16" rx="3"/></svg>
+            </div>
+            <div><div class="stat-num" id="ovToday">0</div><div class="stat-label">今日已完成</div></div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            </div>
+            <div><div class="stat-num" id="ovStreak">0 天</div><div class="stat-label">连续打卡</div></div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>
+            </div>
+            <div><div class="stat-num" id="ovGoals">0</div><div class="stat-label">进行中的年度目标</div></div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <div><div class="stat-num" id="ovTotal">0</div><div class="stat-label">全年累计完成</div></div>
+          </div>
+        </div>
+    <!-- ② 任务计划 -->
+    <div class="section-head">
+      <h2>任务计划</h2>
+      <span class="hint">按周期安排 · 线上线下分区管理</span>
+    </div>
+    <div class="cycle-tabs" id="cycleTabs">
+          <div class="slider"></div>
+          <button class="active" data-cycle="daily">每日</button>
+          <button data-cycle="weekly">每周</button>
+          <button data-cycle="monthly">每月</button>
+          <button data-cycle="yearly">每年</button>
+        </div>
+        <div class="zones">
+          <div class="card zone online">
+            <div class="zone-head">
+              <div class="zi">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
+              </div>
+              <div>
+                <h4>线上任务</h4>
+                <div class="desc">电脑端执行 · 客户沟通 · 线上协作</div>
+              </div>
+              <span class="badge" id="badgeOnline">0</span>
+            </div>
+            <div class="zone-body" id="zoneOnline"></div>
+          </div>
+          <div class="card zone offline">
+            <div class="zone-head">
+              <div class="zi">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0114 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              </div>
+              <div>
+                <h4>线下任务</h4>
+                <div class="desc">出差 · 会议 · 面对面沟通</div>
+              </div>
+              <span class="badge" id="badgeOffline">0</span>
+            </div>
+            <div class="zone-body" id="zoneOffline"></div>
+          </div>
+        </div>
+    <!-- ③ 年度目标 -->
+    <div class="section-head">
+      <h2>年度目标</h2>
+      <span class="hint">跟踪各项目标的里程碑</span>
+    </div>
+    <div class="goal-grid" id="goalGrid"></div>
+
+    <!-- ④ 全年完成度热力图 -->
+    <div class="section-head">
+      <h2>全年完成度</h2>
+      <span class="hint">每完成一次任务或里程碑，今天的柱子就长高一格</span>
+    </div>
+    <div id="skylineMount"></div>
+  </main>
+</div>
+
+<!-- ============ 任务弹窗 ============ -->
+<div class="modal-backdrop" id="taskModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <h3 id="taskModalTitle">新建任务</h3>
+    <div class="sub">选择周期、执行区域和优先级。</div>
+    <div class="field">
+      <label for="fTitle">任务名称</label>
+      <input type="text" id="fTitle" placeholder="例如：回复客户邮件" maxlength="50">
+    </div>
+    <div class="field">
+      <label for="fNote">备注（可选）</label>
+      <textarea id="fNote" placeholder="补充细节、链接或验收标准…"></textarea>
+    </div>
+    <div class="field">
+      <label>重复周期</label>
+      <div class="seg" id="fCycle">
+        <div class="sl"></div>
+        <button class="active" data-v="daily">每天</button>
+        <button data-v="weekly">每周</button>
+        <button data-v="monthly">每月</button>
+        <button data-v="yearly">每年</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>执行区域</label>
+      <div class="zone-pick" id="fZone">
+        <button class="zone-opt active on-line" data-v="online">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
+          <span>线上<small>电脑 / 客户聊天 / 远程协作</small></span>
+        </button>
+        <button class="zone-opt off-line" data-v="offline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0114 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span>线下<small>出差 / 开会 / 面对面</small></span>
+        </button>
+      </div>
+    </div>
+    <div class="field">
+      <label>优先级</label>
+      <div class="prio-row" id="fPrio">
+        <button class="prio-opt p-high" data-v="high">高</button>
+        <button class="prio-opt active p-mid" data-v="mid">中</button>
+        <button class="prio-opt p-low" data-v="low">低</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="fGoal">关联目标（可选）</label>
+      <select id="fGoal"></select>
+    </div>
+    <div class="field delegation-field" id="fDelegation" hidden>
+      <label class="delegation-toggle"><input id="fDelegate" type="checkbox">交给数字员工每天处理</label>
+      <div id="fDelegationSchedule" hidden>
+        <label for="fDelegationTime">每天执行时间</label>
+        <input id="fDelegationTime" type="time" value="09:00">
+        <small>按当前时区安排。今日时间已过时，尝试安排一次。超出范围的任务会留给你。</small>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn ghost" data-close>取消</button>
+      <button class="btn" id="taskSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 目标弹窗 ============ -->
+<div class="modal-backdrop" id="goalModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+    <h3 id="goalModalTitle">新建年度目标</h3>
+    <div class="sub">为年度目标设置可逐步完成的里程碑。</div>
+    <div class="field">
+      <label for="gTitle">目标名称</label>
+      <input type="text" id="gTitle" placeholder="例如：完成产品 1.0 上线" maxlength="60">
+    </div>
+    <div class="field">
+      <label for="gDesc">为什么重要（可选）</label>
+      <textarea id="gDesc" placeholder="写给年底的自己…"></textarea>
+    </div>
+    <div class="field">
+      <label for="gMsInput">里程碑（每完成一步，都会点亮热力图）</label>
+      <div class="ms-input-row">
+        <input type="text" id="gMsInput" placeholder="添加一个里程碑，回车确认" maxlength="40">
+        <button class="add-ms" id="gMsAdd">添加</button>
+      </div>
+      <div class="ms-list" id="gMsList"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn ghost" data-close>取消</button>
+      <button class="btn" id="goalSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   Cadence · 周期任务与年度目标
+   ============================================================ */
+
+/* ---------- 工具 ---------- */
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const DAY_MS = 86400000;
+const pad2 = n => (n < 10 ? "0" + n : "" + n);
+const dateKey = d => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+const todayKey = () => dateKey(new Date());
+const zhDate = k => { const [y, m, d] = k.split("-").map(Number); return m + "月" + d + "日"; };
+const CYCLE_NAME = { daily: "每天", weekly: "每周", monthly: "每月", yearly: "每年" };
+const PRIO_NAME = { high: "高", mid: "中", low: "低" };
+const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+const EDIT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 014 4L7.5 20.5 2 22l1.5-5.5z"/></svg>';
+const DEL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m2 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/></svg>';
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* ---------- 数据层 ---------- */
+const workspace = new URLSearchParams(window.location.search);
+const companyId = workspace.get("company");
+const demo = workspace.get("demo") === "1";
+const delegationAvailable = window.parent !== window && /^[a-f0-9-]{36}$/i.test(companyId || "");
+const delegationUrl = "/api/companies/" + encodeURIComponent(companyId || "") + "/opc/daily-delegations";
+let delegations = new Map();
+const delegating = new Set();
+const STORE_KEY = companyId ? "opc:cadence:v1:" + companyId : "cadence:v1";
+let store = null;
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) { store = JSON.parse(raw); return; }
+  } catch (e) { /* 忽略并重建 */ }
+  store = !companyId || demo ? seedStore() : { tasks: [], goals: [], activity: {} };
+  saveStore();
+}
+function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {} }
+let seq = 1000;
+const uid = () => typeof crypto.randomUUID === "function" ? crypto.randomUUID() : "id" + (++seq) + Date.now().toString(36);
+
+async function delegationRequest(taskId, method = "GET", body) {
+  const response = await fetch(delegationUrl + (taskId ? "/" + encodeURIComponent(taskId) : ""), {
+    method, cache: "no-store", signal: AbortSignal.timeout(20000),
+    ...(body ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {}),
+  });
+  const data = await response.json().catch(() => null);
+  if (!response.ok) throw Error(data?.error || "数字员工服务暂时不可用，请稍后重试");
+  return data;
+}
+
+async function refreshDelegations() {
+  if (!delegationAvailable) return;
+  try {
+    const rows = await delegationRequest();
+    if (!Array.isArray(rows) || delegating.size) return;
+    if (JSON.stringify([...delegations.values()]) === JSON.stringify(rows)) return;
+    delegations = new Map(rows.map(row => [row.taskId, row]));
+    renderPlan(); refreshOverviewStats();
+  } catch (_) { /* Saving and stopping show the server error in the task. */ }
+}
+
+function seedStore() {
+  const t = (o) => Object.assign({ id: uid(), note: "", time: "", goalId: null, doneDates: {} }, o);
+  const g = (o) => Object.assign({ id: uid(), desc: "", milestones: [] }, o);
+  const mk = (text, done) => ({ id: uid(), text, done: !!done });
+  const goals = [
+    g({ title: "产品 1.0 正式上线", desc: "把想法变成真正被用户使用的产品。", milestones: [mk("需求范围定稿", true), mk("设计稿全部验收", true), mk("核心功能开发完成"), mk("灰度公测 200 人"), mk("正式发布")] }),
+    g({ title: "完成一场半程马拉松", desc: "从 3 公里都喘，到 21 公里的风。", milestones: [mk("连续跑步 4 周", true), mk("完成首个 10 公里", true), mk("完成 15 公里拉练"), mk("站上起跑线")] }),
+    g({ title: "读 24 本书并输出笔记", desc: "两周一本书，一年后重看这些划线。", milestones: [mk("读完 6 本", true), mk("读完 12 本"), mk("读完 18 本"), mk("读完 24 本")] }),
+    g({ title: "年度签约金额达标", desc: "把客户列表一张张点亮。", milestones: [mk("上半年完成 40%", true), mk("签约 3 个标杆客户"), mk("全年目标达成")] }),
+  ];
+  const tasks = [
+    t({ title: "回复客户邮件与消息", cycle: "daily", zone: "online", prio: "high", time: "09:30", goalId: goals[3].id }),
+    t({ title: "写工作日报", cycle: "daily", zone: "online", prio: "low", time: "18:00" }),
+    t({ title: "晨跑 30 分钟", cycle: "daily", zone: "offline", prio: "mid", time: "07:00", goalId: goals[1].id }),
+    t({ title: "团队线上周会 + 复盘客户反馈", cycle: "weekly", zone: "online", prio: "mid", time: "周一 10:00", goalId: goals[0].id }),
+    t({ title: "整理本周交付清单", cycle: "weekly", zone: "online", prio: "low", time: "周五 16:00" }),
+    t({ title: "出差拜访重点客户", cycle: "weekly", zone: "offline", prio: "high", time: "周四全天", goalId: goals[3].id }),
+    t({ title: "部门线下例会", cycle: "weekly", zone: "offline", prio: "mid", time: "周二 14:00" }),
+    t({ title: "输出月度经营数据报表", cycle: "monthly", zone: "online", prio: "mid", time: "月末", goalId: goals[0].id }),
+    t({ title: "组织线下月度沙龙", cycle: "monthly", zone: "offline", prio: "low", time: "月末周六" }),
+    t({ title: "考取行业技能认证", cycle: "yearly", zone: "online", prio: "mid", time: "Q3 报名", goalId: goals[2].id }),
+    t({ title: "年度体检", cycle: "yearly", zone: "offline", prio: "low", time: "年初" }),
+    t({ title: "安排一次年度旅行", cycle: "yearly", zone: "offline", prio: "low", time: "国庆", goalId: goals[1].id }),
+  ];
+  return { tasks, goals, activity: genActivity() };
+}
+
+/* 生成一年 believable 的完成度种子数据（周末偏低、有冲刺期） */
+function genActivity() {
+  const out = {};
+  const end = Date.now();
+  const days = 371;
+  let seed = 20261201;
+  const rand = () => { seed = (seed + 0x6d2b79f5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const bursts = Array.from({ length: 4 }, () => ({ at: rand(), width: 0.035 + rand() * 0.07, gain: 0.6 + rand() * 1.1 }));
+  let mood = 0.5;
+  for (let i = 0; i < days; i++) {
+    const ms = end - (days - 1 - i) * DAY_MS;
+    if (ms > end) continue;
+    const d = new Date(ms);
+    if (d.getFullYear() !== new Date().getFullYear()) continue; // 只统计今年
+    const x = i / (days - 1);
+    const dow = d.getDay();
+    const weekend = dow === 0 || dow === 6;
+    let heat = 0.2;
+    for (const b of bursts) heat += b.gain * Math.exp(-((x - b.at) ** 2) / (2 * b.width ** 2));
+    mood = mood * 0.85 + rand() * 0.15;
+    heat *= 0.55 + mood * 0.9;
+    const pActive = Math.min(0.94, (weekend ? 0.22 : 0.5) + heat * 0.4);
+    let count = 0;
+    if (rand() < pActive) count = 1 + Math.floor(-Math.log(1 - rand()) * (1.2 + heat * 7) * (weekend ? 0.5 : 1));
+    if (rand() < 0.01) count += 18 + Math.floor(rand() * 24);
+    if (count > 0) out[dateKey(d)] = count;
+  }
+  return out;
+}
+
+function bumpActivity(delta) {
+  const k = todayKey();
+  const v = (store.activity[k] || 0) + delta;
+  if (v > 0) store.activity[k] = v;
+  else delete store.activity[k];
+  if (window.__skyline) window.__skyline.reload();
+  refreshOverviewStats();
+}
+
+loadStore(); // 先载入数据，再初始化热力图等组件
+
+/* ---------- 单页滚动（原总览/任务/目标三页已纵向合并） ---------- */
+
+/* ---------- 任务计划渲染 ---------- */
+let currentCycle = "daily";
+const cycleTabs = $("#cycleTabs");
+const cycleSlider = $(".slider", cycleTabs);
+function moveCycleSlider() {
+  const idx = ["daily", "weekly", "monthly", "yearly"].indexOf(currentCycle);
+  cycleSlider.style.transform = "translateX(" + (idx * 100) + "%)";
+}
+$$("#cycleTabs button").forEach(b => b.addEventListener("click", () => {
+  currentCycle = b.dataset.cycle;
+  $$("button", cycleTabs).forEach(x => x.classList.toggle("active", x === b));
+  moveCycleSlider();
+  renderPlan();
+}));
+
+function isDoneToday(task) { return !!task.doneDates[todayKey()]; }
+function goalOf(task) { return store.goals.find(g => g.id === task.goalId) || null; }
+
+function taskCardHTML(task) {
+  const done = isDoneToday(task);
+  const g = goalOf(task);
+  const timeChips = task.time ? '<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + esc(task.time) + "</span>" : "";
+  const prioChip = '<span class="chip p-' + task.prio + '">' + PRIO_NAME[task.prio] + "优先</span>";
+  const goalChip = g ? '<span class="chip goal-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg>' + esc(g.title) + "</span>" : "";
+  const delegation = delegations.get(task.id);
+  const delegated = delegation?.scheduleState === "active";
+  const issueStatus = { todo: "已派发", in_progress: "执行中", in_review: "待验收", done: "已完成", blocked: "遇到阻塞", cancelled: "已取消" };
+  const nextRun = delegation?.nextRunAt ? new Date(delegation.nextRunAt).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+  const priorDay = delegation?.lastRunAt && dateKey(new Date(delegation.lastRunAt)) !== todayKey();
+  const progress = delegating.has(task.id) ? '正在确认安排…' : task.delegateError ? task.delegateError : delegated
+    ? [delegation.agentName, (priorDay ? "上次" : "") + (issueStatus[delegation.issueStatus] || (delegation.runStatus === "failed" ? "执行失败" : "已安排")),
+        nextRun && "下次 " + nextRun].filter(Boolean).join(" · ") : task.delegateReason || "";
+  const taskLink = delegation?.issueId ? '<a class="delegation-link" target="_top" href="/workbench/team/issues/' +
+    encodeURIComponent(delegation.issueId) + '">查看执行与成果</a>' : "";
+  return '<div class="task ' + (done ? "done" : "") + '" data-id="' + esc(task.id) + '">' +
+    '<button class="t-check" data-act="toggle" aria-pressed="' + done + '" title="' + (done ? "取消完成" : "标记完成") + '">' + CHECK_SVG + "</button>" +
+    '<div class="t-main"><div class="t-title">' + esc(task.title) + "</div>" +
+    '<div class="t-meta">' + prioChip + timeChips + goalChip + "</div>" +
+    (progress || taskLink ? '<div class="delegation-progress" role="status">' + esc(progress) + taskLink + '</div>' : '') + "</div>" +
+    '<div class="t-actions">' +
+    (task.remote ? "" : '<button class="icon-btn" data-act="edit" title="编辑">' + EDIT_SVG + "</button>") +
+    '<button class="icon-btn del" data-act="del" title="' + (task.remote ? "停止委托" : "删除") + '">' + DEL_SVG + "</button>" +
+    "</div></div>";
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function dailyTasks() {
+  const present = new Set(store.tasks.map(task => task.id));
+  const remote = [...delegations.values()].filter(row => row.scheduleState === "active" && !present.has(row.taskId));
+  return store.tasks.filter(task => task.cycle === "daily").concat(remote.map(row => ({
+    id: row.taskId, title: row.title, prio: "mid", time: row.time, doneDates: {}, remote: true, zone: "online",
+  })));
+}
+function renderPlan() {
+  const pool = currentCycle === "daily" ? dailyTasks() : store.tasks.filter(t => t.cycle === currentCycle);
+  const on = pool.filter(t => t.zone === "online");
+  const off = pool.filter(t => t.zone === "offline");
+  $("#zoneOnline").innerHTML = on.length ? on.map(taskCardHTML).join("") : '<div class="empty">这个周期还没有线上任务，点右上角「新建任务」添加</div>';
+  $("#zoneOffline").innerHTML = off.length ? off.map(taskCardHTML).join("") : '<div class="empty">这个周期还没有线下任务，点右上角「新建任务」添加</div>';
+  $("#badgeOnline").textContent = on.length + " 项";
+  $("#badgeOffline").textContent = off.length + " 项";
+}
+$("#zoneOnline").addEventListener("click", zoneClick);
+$("#zoneOffline").addEventListener("click", zoneClick);
+async function zoneClick(e) {
+  const btn = e.target.closest("[data-act]");
+  if (!btn) return;
+  const card = e.target.closest(".task");
+  const id = card.dataset.id;
+  const remote = delegations.get(id);
+  const task = store.tasks.find(t => t.id === id) || (remote && { id, remote: true });
+  if (!task || delegating.has(task.id)) return;
+  const act = btn.dataset.act;
+  if (act === "toggle") {
+    if (task.remote) { toast("可在执行记录中查看完成情况"); return; }
+    const done = isDoneToday(task);
+    if (done) { delete task.doneDates[todayKey()]; bumpActivity(-1); }
+    else { task.doneDates[todayKey()] = true; bumpActivity(1); toast("完成 +1，热力图已点亮今天"); }
+    saveStore(); renderPlan(); refreshOverviewStats();
+  } else if (act === "edit") {
+    openTaskModal(task);
+  } else if (act === "del") {
+    if (delegationAvailable && (task.delegate || remote?.scheduleState === "active")) {
+      delegating.add(task.id); renderPlan();
+      try {
+        await delegationRequest(task.id, "DELETE");
+        delegations.delete(task.id);
+      } catch (error) {
+        toast(error.message); return;
+      } finally { delegating.delete(task.id); renderPlan(); }
+    }
+    store.tasks = store.tasks.filter(t => t.id !== task.id);
+    saveStore(); renderPlan(); refreshNavCounts();
+    toast("已删除任务");
+  }
+}
+
+/* ---------- 目标渲染 ---------- */
+function ringSVG(pct, color) {
+  const r = 22, c = 2 * Math.PI * r;
+  const v = Math.max(0, Math.min(1, pct));
+  return '<svg width="52" height="52" viewBox="0 0 52 52">' +
+    '<circle cx="26" cy="26" r="' + r + '" fill="none" stroke="var(--border)" stroke-width="5"/>' +
+    '<circle cx="26" cy="26" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + (c * v).toFixed(1) + " " + c.toFixed(1) + '" style="transition:stroke-dasharray .6s var(--ease)"/></svg>';
+}
+const GOAL_COLORS = ["#6366f1", "#8b5cf6", "#0ea5e9", "#10b981", "#f59e0b", "#ef4444"];
+
+function goalCardHTML(goal, idx) {
+  const color = goal.color || GOAL_COLORS[idx % GOAL_COLORS.length];
+  const total = goal.milestones.length || 1;
+  const doneN = goal.milestones.filter(m => m.done).length;
+  const pct = doneN / total;
+  const msHTML = goal.milestones.map(m =>
+    '<button type="button" class="ms ' + (m.done ? "done" : "") + '" data-mid="' + m.id + '" aria-pressed="' + m.done + '">' +
+    '<span class="box">' + CHECK_SVG + "</span><span>" + esc(m.text) + "</span></button>"
+  ).join("");
+  return '<div class="card goal-card" style="--g-color:' + color + '" data-gid="' + goal.id + '">' +
+    '<div class="goal-top"><div class="goal-ring">' + ringSVG(pct, color) + '<span class="pct">' + Math.round(pct * 100) + "%</span></div>" +
+    '<div><div class="goal-title">' + esc(goal.title) + '</div><div class="goal-year">' + (goal.year || new Date().getFullYear()) + " 年 · " + doneN + "/" + goal.milestones.length + " 里程碑</div></div>" +
+    '<div class="t-actions" style="margin-left:auto">' +
+    '<button class="icon-btn" data-gact="edit" title="编辑">' + EDIT_SVG + "</button>" +
+    '<button class="icon-btn del" data-gact="del" title="删除">' + DEL_SVG + "</button></div></div>" +
+    (goal.desc ? '<div class="goal-desc">' + esc(goal.desc) + "</div>" : "") +
+    '<div class="goal-ms">' + (msHTML || '<div class="empty" style="padding:14px">还没有里程碑，编辑目标添加</div>') + "</div>" +
+    '<div class="goal-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l2.6 6.6L21 11l-6.4 2.4L12 20l-2.6-6.6L3 11l6.4-2.4z"/></svg>完成里程碑会计入热力图</div></div>';
+}
+function renderGoals() {
+  $("#goalGrid").innerHTML = store.goals.length
+    ? store.goals.map(goalCardHTML).join("")
+    : '<div class="card empty" style="padding:60px">暂无年度目标，点击「新建目标」开始</div>';
+}
+$("#goalGrid").addEventListener("click", e => {
+  const msEl = e.target.closest(".ms");
+  const card = e.target.closest(".goal-card");
+  if (!card) return;
+  const goal = store.goals.find(g => g.id === card.dataset.gid);
+  if (!goal) return;
+  if (msEl) {
+    const m = goal.milestones.find(x => x.id === msEl.dataset.mid);
+    if (m) {
+      m.done = !m.done;
+      bumpActivity(m.done ? 1 : -1);
+      if (m.done) toast("里程碑达成，向年底又近一步");
+      saveStore(); renderGoals(); refreshOverviewStats();
+    }
+    return;
+  }
+  const btn = e.target.closest("[data-gact]");
+  if (!btn) return;
+  if (btn.dataset.gact === "edit") openGoalModal(goal);
+  else {
+    store.goals = store.goals.filter(g => g.id !== goal.id);
+    saveStore(); renderGoals(); refreshNavCounts(); refreshOverviewStats();
+    toast("已删除目标");
+  }
+});
+
+/* ---------- 总览统计 ---------- */
+function refreshNavCounts() { refreshOverviewStats(); }
+function refreshOverviewStats() {
+  const daily = dailyTasks();
+  const doneToday = daily.filter(task => {
+    const result = delegations.get(task.id);
+    return isDoneToday(task) || (result?.issueStatus === "done" && result.lastRunAt && dateKey(new Date(result.lastRunAt)) === todayKey());
+  }).length;
+  $("#ovToday").textContent = doneToday + " / " + daily.length;
+  // 连续天数
+  let streak = 0;
+  const d = new Date();
+  for (;;) {
+    const k = dateKey(d);
+    if (store.activity[k]) { streak++; d.setDate(d.getDate() - 1); }
+    else if (streak === 0 && k === todayKey()) { d.setDate(d.getDate() - 1); } // 今天还没完成不打断
+    else break;
+  }
+  $("#ovStreak").textContent = streak + " 天";
+  $("#ovGoals").textContent = store.goals.length;
+  const total = Object.values(store.activity).reduce((a, b) => a + b, 0);
+  $("#ovTotal").textContent = total;
+  // 问候
+  const h = new Date().getHours();
+  $("#greetLine").textContent = (h < 11 ? "早上好" : h < 14 ? "中午好" : h < 18 ? "下午好" : "晚上好") + "，" + (document.documentElement.dataset.founder || "创业者");
+  $("#greetDate").textContent = new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric", weekday: "long" }) + " · 距年底还有 " + daysLeftInYear() + " 天";
+}
+function daysLeftInYear() {
+  const now = new Date();
+  const end = new Date(now.getFullYear(), 11, 31);
+  return Math.max(0, Math.round((end - now) / DAY_MS));
+}
+
+/* ============================================================
+   Contribution Skyline · 中文版移植（Canvas 2D ⇄ 3D 天际线）
+   ============================================================ */
+(function () {
+  const clamp01 = v => (v > 0 ? (v < 1 ? v : 1) : 0);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeInOutCubic = x => { const t = clamp01(x); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  const easeOutCubic = x => 1 - Math.pow(1 - clamp01(x), 3);
+  const smoothstep = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const toKey = ms => { const d = new Date(ms); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
+  const dayMs = v => {
+    if (typeof v === "number") return Math.floor(v / DAY_MS) * DAY_MS;
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]).getTime(); // 本地零点，与任务数据同一时区
+    const d = new Date(v);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  };
+  const mixRGB = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const luminance = c => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+  const YAW_3D = Math.PI / 4, ELEV_3D = 34 * Math.PI / 180;
+  const YAW_RANGE = [8 * Math.PI / 180, 82 * Math.PI / 180];
+  const ELEV_RANGE = [18 * Math.PI / 180, 62 * Math.PI / 180];
+  const WAVE = 0.42;
+  const barHeight = (count, max, scale) => count > 0 && max > 0 ? 0.4 + Math.pow(count / max, 0.85) * 7.2 * scale : 0.2;
+  const riseAt = (t, week, weeks, day) => {
+    const d = (weeks > 1 ? week / (weeks - 1) : 0) * 0.36 + (day / 6) * 0.06;
+    return easeOutCubic((t - d) / (1 - WAVE));
+  };
+  const camera = (e, dYaw, dElev) => {
+    dYaw = dYaw || 0; dElev = dElev || 0;
+    const yaw = Math.min(YAW_RANGE[1], Math.max(0, lerp(0, YAW_3D + dYaw, e)));
+    const elev = lerp(Math.PI / 2, Math.min(ELEV_RANGE[1], Math.max(ELEV_RANGE[0], ELEV_3D + dElev)), e);
+    return { cs: Math.cos(yaw), sn: Math.sin(yaw), se: Math.sin(elev), ce: Math.cos(elev) };
+  };
+  const project = (c, x, y, z) => [x * c.cs - y * c.sn, (x * c.sn + y * c.cs) * c.se - z * c.ce];
+
+  // 主题色：绿色系（GitHub 风格），浅 / 深各四档
+  const PALETTE = {
+    light: ["#d3ecd0", "#8fd484", "#3fa84a", "#1a7a35"],
+    dark: ["#1e3a26", "#2f6b3a", "#4caf50", "#8be28f"],
+  };
+  const LEVEL_NAMES = ["无完成", "较少", "适中", "较多", "高峰"];
+
+  let probe = null;
+  function toRGB(color, fallback) {
+    if (!probe) { const c = document.createElement("canvas"); c.width = c.height = 1; probe = c.getContext("2d", { willReadFrequently: true }); }
+    if (!probe) return fallback;
+    probe.clearRect(0, 0, 1, 1);
+    probe.fillStyle = "rgba(0,0,0,0)";
+    probe.fillStyle = color;
+    probe.fillRect(0, 0, 1, 1);
+    const d = probe.getImageData(0, 0, 1, 1).data;
+    if (d[3] < 8) return fallback;
+    return [d[0], d[1], d[2]];
+  }
+  const rgbStr = (r, g, b) => "rgb(" + Math.round(r) + "," + Math.round(g) + "," + Math.round(b) + ")";
+
+  function buildGrid(data, endMs, weekStart) {
+    weekStart = weekStart == null ? 1 : weekStart;
+    const counts = new Map();
+    for (const d of data) {
+      const ms = dayMs(d.date);
+      const c = Number(d.count);
+      if (!Number.isFinite(ms) || !(c > 0)) continue;
+      const k = toKey(ms);
+      counts.set(k, (counts.get(k) || 0) + c);
+    }
+    let start = endMs - 364 * DAY_MS;
+    start -= ((new Date(start).getDay() - weekStart + 7) % 7) * DAY_MS;
+    const cells = [];
+    for (let ms = start, i = 0; ms <= endMs; ms += DAY_MS, i++) {
+      const date = toKey(ms);
+      cells.push({ date, count: counts.get(date) || 0, level: 0, week: Math.floor(i / 7), day: i % 7 });
+    }
+    const nz = cells.map(c => c.count).filter(c => c > 0).sort((a, b) => a - b);
+    const busy = nz.length ? nz[Math.floor(0.95 * (nz.length - 1))] : 0;
+    for (const c of cells) c.level = c.count <= 0 ? 0 : busy <= 0 ? 4 : 1 + Math.min(3, Math.floor((c.count / busy) * 4));
+    return { cells, weeks: cells.length ? cells[cells.length - 1].week + 1 : 0, max: nz.length ? nz[nz.length - 1] : 0 };
+  }
+  function computeStats(cells) {
+    let total = 0, best = 0, bestDate = null, run = 0, runStart = null;
+    let longest = { days: 0, start: null, end: null };
+    for (const c of cells) {
+      total += c.count;
+      if (c.count > best) { best = c.count; bestDate = c.date; }
+      if (c.count > 0) { if (run === 0) runStart = c.date; run++; if (run > longest.days) longest = { days: run, start: runStart, end: c.date }; }
+      else run = 0;
+    }
+    let j = cells.length - 1;
+    if (j >= 0 && cells[j].count === 0) j--;
+    const endAt = j;
+    while (j >= 0 && cells[j].count > 0) j--;
+    const days = endAt - j;
+    return {
+      total, first: cells.length ? cells[0].date : null, last: cells.length ? cells[cells.length - 1].date : null,
+      busiest: { count: best, date: bestDate }, longest,
+      current: days > 0 ? { days, start: cells[j + 1].date, end: cells[endAt].date } : { days: 0 },
+    };
+  }
+  function monthLabels(cells, weeks) {
+    const out = [];
+    let prev = -1;
+    for (let w = 0; w < weeks; w++) {
+      const c = cells[w * 7];
+      if (!c) break;
+      const m = +c.date.slice(5, 7);
+      if (m !== prev) out.push({ week: w, label: m + "月" });
+      prev = m;
+    }
+    if (out.length > 1 && out[1].week - out[0].week < 3) out.shift();
+    return out;
+  }
+
+  function pointInQuad(p, o, x, y) {
+    let sign = 0;
+    for (let k = 0; k < 4; k++) {
+      const ax = p[o + k * 2], ay = p[o + k * 2 + 1];
+      const bx = p[o + ((k + 1) % 4) * 2], by = p[o + ((k + 1) % 4) * 2 + 1];
+      const cross = (bx - ax) * (y - ay) - (by - ay) * (x - ax);
+      if (Math.abs(cross) < 1e-9) continue;
+      const s = cross > 0 ? 1 : -1;
+      if (sign === 0) sign = s; else if (s !== sign) return false;
+    }
+    return sign !== 0;
+  }
+  function quadPath(ctx, p, o, r) {
+    if (r < 0.3) {
+      ctx.moveTo(p[o], p[o + 1]); ctx.lineTo(p[o + 2], p[o + 3]); ctx.lineTo(p[o + 4], p[o + 5]); ctx.lineTo(p[o + 6], p[o + 7]); ctx.closePath();
+      return;
+    }
+    ctx.moveTo((p[o + 6] + p[o]) / 2, (p[o + 7] + p[o + 1]) / 2);
+    for (let k = 0; k < 4; k++) { const b = (k + 1) % 4; ctx.arcTo(p[o + k * 2], p[o + k * 2 + 1], p[o + b * 2], p[o + b * 2 + 1], r); }
+    ctx.closePath();
+  }
+
+  const GRID_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1" fill="currentColor"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1" fill="currentColor"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1" fill="currentColor"/><rect x="9" y="9" width="5.5" height="5.5" rx="1" fill="currentColor"/></svg>';
+  const CUBE_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2 14.2 4.6v6.8L8 14.8 1.8 11.4V4.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M1.8 4.6 8 8l6.2-3.4M8 8v6.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+
+  function createSkyline(mount) {
+    mount.innerHTML =
+      '<section class="skyline">' +
+        '<div class="sky-head"><h3 id="skyTitle"></h3>' +
+          '<div class="sky-toggle" role="group" aria-label="视图切换"><div class="sl" style="transform:translateX(100%)"></div>' +
+            '<button data-view="2d" aria-label="平面热力图" title="平面热力图">' + GRID_ICON + "</button>" +
+            '<button data-view="3d" aria-label="3D 天际线" title="3D 天际线" class="active">' + CUBE_ICON + "</button>" +
+          "</div></div>" +
+        '<div class="sky-stage-wrap"><div class="sky-stage" style="height:180px">' +
+          '<canvas class="sky-canvas" style="max-width:none"></canvas>' +
+          '<div class="sky-tip"><span class="txt"></span><span class="arrow"></span></div>' +
+        "</div></div>" +
+        '<div class="sky-stats" id="skyStats"></div>' +
+        '<div class="sky-foot"><span class="sky-hint">悬停查看某天完成度 · 拖拽旋转 · 双击复位</span>' +
+          '<div class="sky-legend"><span>少</span></div></div>' +
+      "</section>";
+
+    const root = $(".skyline", mount);
+    const stage = $(".sky-stage", mount);
+    const canvas = $(".sky-canvas", mount);
+    const tip = $(".sky-tip", mount);
+    const tipTxt = $(".txt", tip);
+    const ctx = canvas.getContext("2d");
+
+    // 状态
+    let view = "3d";
+    let target = 1, t = 1, entered = false;
+    let yaw = 0, elev = 0, yawGoal = 0, elevGoal = 0;
+    let model = null, n = 0, weeks = 0;
+    let wk, dy, lv, hgt, zs, hover, dim, polys, faces, order = [];
+    let months = [], weekdayRows = [];
+    let hovered = -1, pinned = -1, activeIdx = -1, tipW = 0;
+    let W = 0, H2 = 0, H3 = 0, Hmax = 0, lastH = -1, dpr = 1, gutter = 30, labelW = 30, font = "10px sans-serif";
+    let raf = 0, last = 0;
+    let reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const col = new Float32Array(15), colGoal = new Float32Array(15);
+    let colReady = false, fg = [23, 23, 23], bg = [255, 255, 255], isDark = false;
+
+    function loadData() {
+      const data = [];
+      for (const k in store.activity) data.push({ date: k, count: store.activity[k] });
+      const end = new Date().setHours(0, 0, 0, 0); // 本地今天零点
+      model = buildGrid(data, end, 1);
+      Object.assign(model, { stats: computeStats(model.cells), months: monthLabels(model.cells, model.weeks) });
+      n = model.cells.length; weeks = model.weeks;
+      if (!wk || wk.length !== n) {
+        wk = new Float32Array(n); dy = new Float32Array(n); lv = new Uint8Array(n);
+        hgt = new Float32Array(n); zs = new Float32Array(n); hover = new Float32Array(n); dim = new Float32Array(n);
+        polys = new Float32Array(n * 24); faces = new Uint8Array(n);
+        order = Array.from({ length: n }, (_, i) => i);
+      }
+      for (let i = 0; i < n; i++) {
+        const c = model.cells[i];
+        wk[i] = c.week; dy[i] = c.day; lv[i] = c.level;
+        hgt[i] = barHeight(c.count, model.max, 1);
+      }
+      months = model.months;
+      const names = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+      weekdayRows = [];
+      for (let d = 0; d < 7 && d < n; d++) {
+        const dow = new Date(dayMs(model.cells[d].date)).getDay();
+        if (dow === 1 || dow === 3 || dow === 5) weekdayRows.push({ day: d, label: names[dow] });
+      }
+      if (hovered >= n) hovered = -1;
+      if (pinned >= n) pinned = -1;
+    }
+
+    function retheme() {
+      const cs = getComputedStyle(root);
+      fg = toRGB(cs.color, fg) || fg;
+      const b = toRGB(cs.backgroundColor, null);
+      bg = b || (luminance(fg) > 0.5 ? [10, 10, 10] : [255, 255, 255]);
+      isDark = luminance(bg) < 0.45;
+      font = "400 10px " + (cs.fontFamily || "sans-serif");
+      const pal = isDark ? PALETTE.dark : PALETTE.light;
+      const empty = mixRGB(bg, fg, isDark ? 0.11 : 0.075);
+      const all = [empty].concat(pal.map(c => toRGB(c, fg) || fg));
+      for (let k = 0; k < 5; k++) for (let ch = 0; ch < 3; ch++) colGoal[k * 3 + ch] = all[k][ch];
+      if (!colReady || reduced) { col.set(colGoal); colReady = true; }
+      ctx.font = font;
+      labelW = Math.ceil(Math.max(20, ...weekdayRows.map(r => ctx.measureText(r.label).width))) + 8;
+      const sw = all.map(c => rgbStr(c[0], c[1], c[2]));
+      root.style.setProperty("--sky-accent", sw[4]);
+      // 图例
+      const legend = $(".sky-legend", root);
+      legend.innerHTML = "<span>少</span>" + sw.map((c, i) =>
+        '<button class="sw" data-lv="' + i + '" style="background:' + c + '" title="' + LEVEL_NAMES[i] + '" aria-label="突出显示' + LEVEL_NAMES[i] + '的日子"></button>').join("") + "<span>多</span>";
+      updateHeader();
+      kick();
+    }
+
+    function extent(cam, e, full) {
+      const w = lerp(0.78, 0.9, e), off = (1 - w) / 2;
+      let minx = Infinity, maxx = -Infinity, miny = Infinity, maxy = -Infinity;
+      const add = (x, y, z) => {
+        const p = project(cam, x, y, z);
+        if (p[0] < minx) minx = p[0]; if (p[0] > maxx) maxx = p[0];
+        if (p[1] < miny) miny = p[1]; if (p[1] > maxy) maxy = p[1];
+      };
+      for (let i = 0; i < n; i++) {
+        const x0 = wk[i] + off, y0 = dy[i] + off;
+        const z = full ? hgt[i] * e : zs[i];
+        add(x0, y0, z); add(x0 + w, y0, z); add(x0, y0 + w, z);
+        add(x0 + w, y0 + w, 0); add(x0, y0 + w, 0); add(x0 + w, y0, 0);
+      }
+      add(0, 7 + 1.5 * e, 0); add(weeks, 7 + 1.5 * e, 0);
+      return { minx, maxx, miny, maxy };
+    }
+
+    function relayout() {
+      const w = Math.round(stage.clientWidth);
+      if (!w || !n) return;
+      W = w;
+      gutter = W < 520 ? 0 : labelW;
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      const b2 = extent(camera(0), 0, true);
+      H2 = 24 + ((b2.maxy - b2.miny) / (b2.maxx - b2.minx)) * (W - gutter - 4);
+      const b3 = extent(camera(1), 1, true);
+      const natural = ((b3.maxy - b3.miny) / (b3.maxx - b3.minx)) * (W - 40) + 40;
+      H3 = Math.max(Math.min(natural, W * 0.72, 560), Math.min(natural, 240));
+      Hmax = Math.ceil(Math.max(H2, H3));
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(Hmax * dpr);
+      canvas.style.width = W + "px";
+      canvas.style.height = Hmax + "px";
+      lastH = -1;
+      draw();
+    }
+
+    function draw() {
+      if (!W || !n) return;
+      const e = easeInOutCubic(t);
+      const cam = camera(e, yaw, elev);
+      const Hc = lerp(H2, H3, e);
+      if (Math.abs(Hc - lastH) > 0.2) { stage.style.height = Hc.toFixed(1) + "px"; lastH = Hc; }
+      for (let i = 0; i < n; i++) zs[i] = riseAt(t, wk[i], weeks, dy[i]) * hgt[i];
+      const b = extent(cam, e, false);
+      const pad = lerp(2, 20, e);
+      const left = pad + gutter * (1 - e);
+      const top = pad + 22 * (1 - e);
+      const aw = W - left - pad, ah = Hc - top - pad;
+      const bw = Math.max(1e-6, b.maxx - b.minx), bh = Math.max(1e-6, b.maxy - b.miny);
+      const s = Math.min(aw / bw, ah / bh);
+      const ox = left + (aw - bw * s) / 2 - b.minx * s;
+      const oy = top + (ah - bh * s) / 2 - b.miny * s;
+      const { cs, sn, se, ce } = cam;
+      const px = (x, y) => ox + (x * cs - y * sn) * s;
+      const py = (x, y, z) => oy + ((x * sn + y * cs) * se - z * ce) * s;
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, Hmax);
+      order.sort((a, c) => (wk[a] + 0.5) * sn + (dy[a] + 0.5) * cs - ((wk[c] + 0.5) * sn + (dy[c] + 0.5) * cs));
+
+      const w = lerp(0.78, 0.9, e), off = (1 - w) / 2;
+      const radius = lerp(0.17, 0.03, e) * s;
+      const outline = (1 - e) * 0.07;
+      const lift = 0.7 * e;
+      const ex = col[0], ey = col[1], ez = col[2];
+
+      for (let k = 0; k < n; k++) {
+        const i = order[k];
+        const x0 = wk[i] + off, y0 = dy[i] + off;
+        const x1 = x0 + w, y1 = y0 + w;
+        const z = zs[i] + hover[i] * lift;
+        const o = i * 24;
+        polys[o] = px(x0, y0); polys[o + 1] = py(x0, y0, z);
+        polys[o + 2] = px(x1, y0); polys[o + 3] = py(x1, y0, z);
+        polys[o + 4] = px(x1, y1); polys[o + 5] = py(x1, y1, z);
+        polys[o + 6] = px(x0, y1); polys[o + 7] = py(x0, y1, z);
+        polys[o + 8] = px(x0, y1); polys[o + 9] = py(x0, y1, 0);
+        polys[o + 10] = px(x1, y1); polys[o + 11] = py(x1, y1, 0);
+        polys[o + 12] = polys[o + 4]; polys[o + 13] = polys[o + 5];
+        polys[o + 14] = polys[o + 6]; polys[o + 15] = polys[o + 7];
+        polys[o + 16] = px(x1, y0); polys[o + 17] = py(x1, y0, 0);
+        polys[o + 18] = polys[o + 10]; polys[o + 19] = polys[o + 11];
+        polys[o + 20] = polys[o + 4]; polys[o + 21] = polys[o + 5];
+        polys[o + 22] = polys[o + 2]; polys[o + 23] = polys[o + 3];
+
+        const tall = z * ce * s;
+        let f = 0;
+        if (tall > 0.35 && w * cs * s > 0.35) f |= 1;
+        if (tall > 0.35 && w * sn * s > 0.35) f |= 2;
+        faces[i] = f;
+
+        const L = lv[i] * 3;
+        let r = col[L], g = col[L + 1], bl = col[L + 2];
+        const d = dim[i];
+        if (d > 0.002) { r += (ex - r) * 0.72 * d; g += (ey - g) * 0.72 * d; bl += (ez - bl) * 0.72 * d; }
+        const hv = hover[i];
+        if (hv > 0.002) { const m = 0.16 * hv; r += (fg[0] - r) * m; g += (fg[1] - g) * m; bl += (fg[2] - bl) * m; }
+        if (f & 1) { ctx.beginPath(); quadPath(ctx, polys, o + 8, 0); ctx.fillStyle = rgbStr(r * 0.84, g * 0.84, bl * 0.84); ctx.fill(); }
+        if (f & 2) { ctx.beginPath(); quadPath(ctx, polys, o + 16, 0); ctx.fillStyle = rgbStr(r * 0.68, g * 0.68, bl * 0.68); ctx.fill(); }
+        ctx.beginPath(); quadPath(ctx, polys, o, radius);
+        ctx.fillStyle = rgbStr(r, g, bl); ctx.fill();
+        if (outline > 0.004) { ctx.strokeStyle = "rgba(" + fg[0] + "," + fg[1] + "," + fg[2] + "," + outline.toFixed(3) + ")"; ctx.lineWidth = 1; ctx.stroke(); }
+        if (hv > 0.02) { ctx.strokeStyle = "rgba(" + fg[0] + "," + fg[1] + "," + fg[2] + "," + (0.85 * hv).toFixed(3) + ")"; ctx.lineWidth = 1.5; ctx.stroke(); }
+      }
+
+      // 标签：2D 沿上/左，3D 沿前沿，淡入淡出
+      const muted = mixRGB(bg, fg, 0.55);
+      ctx.font = font;
+      const a2 = 1 - smoothstep(0, 0.4, e);
+      const a3 = smoothstep(0.62, 1, e);
+      if (a2 > 0.004) {
+        ctx.fillStyle = "rgba(" + Math.round(muted[0]) + "," + Math.round(muted[1]) + "," + Math.round(muted[2]) + "," + a2.toFixed(3) + ")";
+        ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+        let edge = -Infinity;
+        for (const m of months) {
+          const x = px(m.week + off, -0.3);
+          const tw = ctx.measureText(m.label).width;
+          if (x < edge || x + tw > W) continue;
+          ctx.fillText(m.label, x, py(m.week + off, -0.3, 0) - 3);
+          edge = x + tw + 6;
+        }
+        ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        if (gutter > 0) for (const r of weekdayRows) ctx.fillText(r.label, px(0, r.day + 0.5) - 6, py(0, r.day + 0.5, 0));
+      }
+      if (a3 > 0.004) {
+        ctx.fillStyle = "rgba(" + Math.round(muted[0]) + "," + Math.round(muted[1]) + "," + Math.round(muted[2]) + "," + a3.toFixed(3) + ")";
+        ctx.textAlign = "left"; ctx.textBaseline = "top";
+        let edge = -Infinity;
+        for (const m of months) {
+          const x = px(m.week + 0.5, 7.3);
+          if (x < edge || x + ctx.measureText(m.label).width > W) continue;
+          ctx.fillText(m.label, x, py(m.week + 0.5, 7.3, 0) + 2);
+          edge = x + ctx.measureText(m.label).width + 10;
+        }
+      }
+
+      // 气泡跟随
+      if (activeIdx >= 0 && activeIdx < n) {
+        const i = activeIdx;
+        const z = zs[i] + hover[i] * lift;
+        const tx = px(wk[i] + 0.5, dy[i] + 0.5);
+        const ty = Math.min(py(wk[i] + off, dy[i] + off, z), py(wk[i] + off + w, dy[i] + off, z), py(wk[i] + off, dy[i] + off + w, z));
+        const half = tipW / 2;
+        const cx = Math.min(W - half - 2, Math.max(half + 2, tx));
+        tip.style.transform = "translate(" + (cx - half).toFixed(1) + "px," + (ty - 8).toFixed(1) + "px) translateY(-100%)";
+        $(".arrow", tip).style.setProperty("--arrow", (tx - cx + half).toFixed(1) + "px");
+      }
+    }
+
+    function tick(now) {
+      raf = 0;
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+      last = now;
+      let moving = false;
+      if (t !== target) {
+        const step = reduced ? 1 : (dt * 1000) / 1300;
+        t = target > t ? Math.min(target, t + step) : Math.max(target, t - step);
+        moving = true;
+      }
+      const ko = reduced ? 1 : 1 - Math.exp(-dt * 12);
+      yaw += (yawGoal - yaw) * ko; elev += (elevGoal - elev) * ko;
+      if (Math.abs(yawGoal - yaw) > 1e-4 || Math.abs(elevGoal - elev) > 1e-4) moving = true;
+      else { yaw = yawGoal; elev = elevGoal; }
+      const kc = reduced ? 1 : 1 - Math.exp(-dt * 7);
+      for (let k = 0; k < 15; k++) {
+        const d = colGoal[k] - col[k];
+        if (Math.abs(d) > 0.4) { col[k] += d * kc; moving = true; } else col[k] = colGoal[k];
+      }
+      const kh = reduced ? 1 : 1 - Math.exp(-dt * 16), kd = reduced ? 1 : 1 - Math.exp(-dt * 10);
+      const leg = window.__skyLegendLv == null ? -1 : window.__skyLegendLv;
+      for (let i = 0; i < n; i++) {
+        const hg = i === activeIdx ? 1 : 0;
+        const dg = leg >= 0 && lv[i] !== leg ? 1 : 0;
+        const h = hover[i], d = dim[i];
+        if (h !== hg) { hover[i] = Math.abs(hg - h) < 0.003 ? hg : h + (hg - h) * kh; moving = true; }
+        if (d !== dg) { dim[i] = Math.abs(dg - d) < 0.003 ? dg : d + (dg - d) * kd; moving = true; }
+      }
+      draw();
+      if (moving) raf = requestAnimationFrame(tick);
+    }
+    function kick() {
+      if (raf) return;
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+    function refreshActive() {
+      const next = hovered >= 0 ? hovered : pinned;
+      if (next === activeIdx) return;
+      activeIdx = next;
+      if (next >= 0) {
+        const c = model.cells[next];
+        tipTxt.innerHTML = c.count
+          ? "<b>" + c.count + " 次完成</b><span class='d'>" + zhDate(c.date) + "</span>"
+          : "<b>当天无完成</b><span class='d'>" + zhDate(c.date) + "</span>";
+        tip.style.opacity = 1;
+        if (tipW === 0) tipW = tip.offsetWidth || 120;
+      } else tip.style.opacity = 0;
+      kick();
+    }
+    function updateHeader() {
+      const st = model.stats;
+      $("#skyTitle", root).innerHTML = "过去一年共完成 <b>" + st.total + "</b> 次任务 · 每天的完成度";
+      const fmtR = (a, b) => a && b ? kShort(a) + " — " + kShort(b) : "—";
+      const kShort = k => { const [y, m, d] = k.split("-"); return (+y) + "." + (+m) + "." + (+d); };
+      const st_ = model.stats;
+      $("#skyStats", root).innerHTML = [
+        ["全年完成", st_.total, "次", st_.first ? zhDate(st_.first) + " — " + zhDate(st_.last) : "—"],
+        ["最忙一天", st_.busiest.count, "次", st_.busiest.date ? zhDate(st_.busiest.date) : "—"],
+        ["最长连续", st_.longest.days, "天", fmtR(st_.longest.start, st_.longest.end)],
+        ["当前连续", st_.current.days, "天", fmtR(st_.current.start, st_.current.end)],
+      ].map(x => '<div class="sky-stat"><div class="lbl">' + x[0] + '</div><div class="val"><span class="num">' + x[1] + '</span><span class="unit">' + x[2] + '</span></div><div class="sub">' + x[3] + "</div></div>").join("");
+    }
+
+    function hit(x, y) {
+      for (let k = n - 1; k >= 0; k--) {
+        const i = order[k], o = i * 24;
+        if (pointInQuad(polys, o, x, y)) return i;
+        if (faces[i] & 1 && pointInQuad(polys, o + 8, x, y)) return i;
+        if (faces[i] & 2 && pointInQuad(polys, o + 16, x, y)) return i;
+      }
+      return -1;
+    }
+    const local = ev => { const r = canvas.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+    let drag = null;
+    canvas.addEventListener("pointerdown", ev => {
+      if (ev.button !== 0) return;
+      const can = target === 1;
+      drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, yaw: yawGoal, elev: elevGoal, moved: false, orbit: can };
+      if (can) { try { canvas.setPointerCapture(ev.pointerId); } catch (e) {} }
+    });
+    canvas.addEventListener("pointermove", ev => {
+      if (drag && drag.orbit && ev.pointerId === drag.id) {
+        const dx = ev.clientX - drag.x, dyy = ev.clientY - drag.y;
+        if (drag.moved || Math.hypot(dx, dyy) > 4) {
+          drag.moved = true;
+          yawGoal = Math.min(YAW_RANGE[1] - YAW_3D, Math.max(YAW_RANGE[0] - YAW_3D, drag.yaw + dx * 0.006));
+          elevGoal = Math.min(ELEV_RANGE[1] - ELEV_3D, Math.max(ELEV_RANGE[0] - ELEV_3D, drag.elev + dyy * 0.004));
+          canvas.style.cursor = "grabbing";
+          hovered = -1; refreshActive(); kick();
+          return;
+        }
+      }
+      const [x, y] = local(ev);
+      const i = hit(x, y);
+      if (i !== hovered) { hovered = i; refreshActive(); }
+      canvas.style.cursor = target === 1 ? "grab" : i >= 0 ? "pointer" : "default";
+    });
+    canvas.addEventListener("pointerup", ev => {
+      if (!drag || ev.pointerId !== drag.id) return;
+      const wasMoved = drag.moved;
+      drag = null;
+      if (canvas.hasPointerCapture(ev.pointerId)) canvas.releasePointerCapture(ev.pointerId);
+      canvas.style.cursor = target === 1 ? "grab" : "default";
+      if (wasMoved) return;
+      const [x, y] = local(ev);
+      const i = hit(x, y);
+      pinned = i === pinned ? -1 : i;
+      refreshActive();
+    });
+    canvas.addEventListener("pointercancel", () => { drag = null; });
+    canvas.addEventListener("pointerleave", () => { if (drag) return; hovered = -1; refreshActive(); });
+    canvas.addEventListener("dblclick", () => { yawGoal = 0; elevGoal = 0; kick(); });
+
+    // 视图切换
+    const toggle = $(".sky-toggle", root), sl = $(".sl", toggle);
+    $$(".sky-toggle button", root).forEach(b => b.addEventListener("click", () => {
+      view = b.dataset.view;
+      $$("button", toggle).forEach(x => x.classList.toggle("active", x === b));
+      sl.style.transform = "translateX(" + (view === "3d" ? "100%" : "0") + ")";
+      target = view === "3d" ? 1 : 0;
+      if (target === 0) { yawGoal = 0; elevGoal = 0; }
+      $(".sky-hint", root).textContent = view === "3d"
+        ? "拖拽旋转 · 双击复位 · 悬停查看某天"
+        : "悬停查看某天完成度 · 点击可固定";
+      kick();
+    }));
+    // 图例隔离
+    const legend = $(".sky-legend", root);
+    legend.addEventListener("click", e => {
+      const b = e.target.closest(".sw");
+      if (!b) return;
+      const lvN = +b.dataset.lv;
+      window.__skyLegendLv = window.__skyLegendLv === lvN ? null : lvN;
+      $$(".sw", legend).forEach(x => x.classList.toggle("on", +x.dataset.lv === window.__skyLegendLv));
+      kick();
+    });
+    legend.addEventListener("mouseleave", () => {
+      if (window.__skyLegendLv == null) return;
+      window.__skyLegendLv = null;
+      $$(".sw", legend).forEach(x => x.classList.remove("on"));
+      kick();
+    });
+
+    new ResizeObserver(() => { if (Math.round(stage.clientWidth) !== W) relayout(); }).observe(stage);
+    new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-theme"] });
+
+    // 首屏即为 3D 天际线（不依赖动画环境）；想看升起动画可切 2D 再切回 3D
+
+    loadData();
+    retheme();
+    relayout();
+    updateHeader();
+
+    return {
+      reload() { loadData(); updateHeader(); relayout(); kick(); },
+      setView(v) { const b = $$(".sky-toggle button", root).find(x => x.dataset.view === v); if (b) b.click(); },
+    };
+  }
+
+  window.__skylineInit = function () {
+    if (window.__skyline) return window.__skyline;
+    window.__skyline = createSkyline($("#skylineMount"));
+    return window.__skyline;
+  };
+  window.__skylineInit();
+})();
+
+/* ---------- 弹窗：任务 ---------- */
+let editingTaskId = null;
+let modalCycle = "daily", modalZone = "online", modalPrio = "mid";
+function segBind(container, onPick) {
+  const sl = $(".sl", container);
+  const btns = $$("button", container);
+  const apply = btn => {
+    btns.forEach(x => x.classList.toggle("active", x === btn));
+    if (sl) {
+      const idx = btns.indexOf(btn);
+      sl.style.transform = "translateX(" + (idx * 100) + "%)";
+    }
+    onPick(btn.dataset.v);
+  };
+  btns.forEach(b => b.addEventListener("click", () => apply(b)));
+  return apply;
+}
+function renderDelegationForm() {
+  const available = delegationAvailable && modalCycle === "daily" && modalZone === "online";
+  $("#fDelegation").hidden = !available;
+  $("#fDelegationSchedule").hidden = !available || !$("#fDelegate").checked;
+}
+$("#fDelegate").addEventListener("change", renderDelegationForm);
+const cycleApply = segBind($("#fCycle"), v => { modalCycle = v; renderDelegationForm(); });
+const prioApply = segBind($("#fPrio"), v => { modalPrio = v; });
+$$("#fZone .zone-opt").forEach(b => b.addEventListener("click", () => {
+  modalZone = b.dataset.v;
+  $$("#fZone .zone-opt").forEach(x => x.classList.toggle("active", x === b));
+  renderDelegationForm();
+}));
+
+function fillGoalOptions(sel) {
+  const el = $("#fGoal");
+  el.innerHTML = '<option value="">不关联目标</option>' + store.goals.map(g => '<option value="' + g.id + '"' + (sel === g.id ? " selected" : "") + ">" + esc(g.title) + "</option>").join("");
+}
+
+function openTaskModal(task) {
+  editingTaskId = task ? task.id : null;
+  $("#taskModalTitle").textContent = task ? "编辑任务" : "新建任务";
+  $("#fTitle").value = task ? task.title : "";
+  $("#fNote").value = task ? task.note : "";
+  modalCycle = task ? task.cycle : "daily";
+  modalZone = task ? task.zone : "online";
+  modalPrio = task ? task.prio : "mid";
+  $("#fDelegate").checked = Boolean(task?.delegate || delegations.get(task?.id)?.scheduleState === "active");
+  $("#fDelegationTime").value = task?.delegateTime || delegations.get(task?.id)?.time || "09:00";
+  // 同步控件
+  cycleApply($$("#fCycle button").find(b => b.dataset.v === modalCycle));
+  prioApply($$("#fPrio button").find(b => b.dataset.v === modalPrio));
+  $$("#fZone .zone-opt").forEach(b => b.classList.toggle("active", b.dataset.v === modalZone));
+  fillGoalOptions(task ? task.goalId : null);
+  renderDelegationForm();
+  showModal("#taskModal", "#fTitle");
+}
+let modalTrigger;
+function showModal(id, field) {
+  modalTrigger = document.activeElement;
+  $(".app").inert = true;
+  $(id).classList.add("show");
+  $(field).focus({ preventScroll: true });
+}
+function closeModal(id) {
+  $(id).classList.remove("show");
+  $(".app").inert = false;
+  modalTrigger?.focus({ preventScroll: true });
+}
+$$(".modal-backdrop").forEach(backdrop => {
+  backdrop.addEventListener("click", event => {
+    if (event.target === backdrop || event.target.closest("[data-close]")) closeModal("#" + backdrop.id);
+  });
+});
+document.addEventListener("keydown", event => {
+  const active = $(".modal-backdrop.show");
+  if (!active) return;
+  if (event.key === "Escape") closeModal("#" + active.id);
+  if (event.key !== "Tab") return;
+  const focusable = $$("input, textarea, select, button", active);
+  const first = focusable[0], last = focusable.at(-1);
+  if (!first || !last) return;
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+
+$("#taskSave").addEventListener("click", () => {
+  const title = $("#fTitle").value.trim();
+  if (!title) { $("#fTitle").focus(); $("#fTitle").style.borderColor = "var(--opc-negative)"; setTimeout(() => $("#fTitle").style.borderColor = "", 1200); return; }
+  const data = { title, note: $("#fNote").value.trim(), cycle: modalCycle, zone: modalZone, prio: modalPrio, goalId: $("#fGoal").value || null };
+  const delegate = delegationAvailable && modalCycle === "daily" && modalZone === "online" && $("#fDelegate").checked;
+  const time = $("#fDelegationTime").value;
+  if (delegate && !time) { $("#fDelegationTime").focus(); return; }
+  if (delegate && data.note.length > 4000) { toast("委托备注最多 4000 字"); $("#fNote").focus(); return; }
+  const previous = store.tasks.find(task => task.id === editingTaskId);
+  const wasDelegated = previous?.delegate || delegations.get(previous?.id)?.scheduleState === "active";
+  let task;
+  if (editingTaskId) {
+    task = previous;
+    if (!task || delegating.has(task.id)) return;
+    Object.assign(task, data);
+    toast("任务已更新");
+  } else {
+    task = Object.assign({ id: uid(), time: suggestTime(modalCycle), doneDates: {} }, data);
+    store.tasks.push(task);
+    toast("已创建" + CYCLE_NAME[modalCycle] + "任务");
+  }
+  task.delegate = Boolean(delegate || wasDelegated);
+  task.delegateTime = time;
+  if (delegate) task.time = time;
+  task.delegateError = "";
+  task.delegateReason = "";
+  saveStore(); closeModal("#taskModal");
+  renderPlan(); renderGoals(); refreshNavCounts(); refreshOverviewStats();
+  if (delegate || wasDelegated) {
+    delegating.add(task.id); renderPlan();
+    void delegationRequest(task.id, delegate ? "PUT" : "DELETE", delegate ? {
+      title: data.title, note: data.note, time, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      priority: data.prio === "mid" ? "medium" : data.prio, runToday: true,
+    } : undefined).then(result => {
+      if (result.delegation) delegations.set(task.id, result.delegation);
+      else delegations.delete(task.id);
+      task.delegate = Boolean(delegate);
+      task.delegateReason = result.manual || "";
+    }).catch(error => { task.delegateError = error.message + "。可编辑任务重新提交。"; })
+      .finally(() => { delegating.delete(task.id); saveStore(); renderPlan(); void refreshDelegations(); });
+  }
+});
+function suggestTime(cycle) {
+  return { daily: "09:00", weekly: "周一", monthly: "月初", yearly: "年初" }[cycle];
+}
+
+/* ---------- 弹窗：目标 ---------- */
+let editingGoalId = null;
+let draftMs = [];
+function renderDraftMs() {
+  $("#gMsList").innerHTML = draftMs.map((m, i) =>
+    '<span class="ms-tag">' + esc(m) + '<button data-i="' + i + '" title="移除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></span>').join("");
+}
+$("#gMsList").addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]");
+  if (b) { draftMs.splice(+b.dataset.i, 1); renderDraftMs(); }
+});
+function addDraftMs() {
+  const v = $("#gMsInput").value.trim();
+  if (!v) return;
+  draftMs.push(v);
+  $("#gMsInput").value = "";
+  renderDraftMs();
+  $("#gMsInput").focus();
+}
+$("#gMsAdd").addEventListener("click", addDraftMs);
+$("#gMsInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addDraftMs(); } });
+
+function openGoalModal(goal) {
+  editingGoalId = goal ? goal.id : null;
+  $("#goalModalTitle").textContent = goal ? "编辑目标" : "新建年度目标";
+  $("#gTitle").value = goal ? goal.title : "";
+  $("#gDesc").value = goal ? goal.desc : "";
+  draftMs = goal ? goal.milestones.map(m => m.text) : [];
+  renderDraftMs();
+  showModal("#goalModal", "#gTitle");
+}
+$("#goalSave").addEventListener("click", () => {
+  const title = $("#gTitle").value.trim();
+  if (!title) { $("#gTitle").focus(); $("#gTitle").style.borderColor = "var(--opc-negative)"; setTimeout(() => $("#gTitle").style.borderColor = "", 1200); return; }
+  if (editingGoalId) {
+    const g = store.goals.find(x => x.id === editingGoalId);
+    g.title = title; g.desc = $("#gDesc").value.trim();
+    // 合并里程碑：保留已完成状态
+    const old = new Map(g.milestones.map(m => [m.text, m]));
+    g.milestones = draftMs.map(text => old.get(text) || { id: uid(), text, done: false });
+    toast("目标已更新");
+  } else {
+    store.goals.push({ id: uid(), title, desc: $("#gDesc").value.trim(), year: new Date().getFullYear(), color: GOAL_COLORS[store.goals.length % GOAL_COLORS.length], milestones: draftMs.map(text => ({ id: uid(), text, done: false })) });
+    toast("新目标已立下，等年底来验收");
+  }
+  saveStore(); closeModal("#goalModal");
+  renderGoals(); refreshNavCounts(); fillGoalOptions(); refreshOverviewStats();
+});
+
+/* ---------- 顶栏快捷按钮 ---------- */
+$("#quickTaskBtn").addEventListener("click", () => openTaskModal(null));
+$("#quickGoalBtn").addEventListener("click", () => openGoalModal(null));
+
+/* ---------- 启动 ---------- */
+moveCycleSlider();
+renderPlan();
+renderGoals();
+refreshOverviewStats();
+void refreshDelegations();
+if (delegationAvailable) {
+  window.addEventListener("focus", refreshDelegations);
+  setInterval(() => { if (!document.hidden) void refreshDelegations(); }, 15000);
+}
+new MutationObserver(refreshOverviewStats).observe(document.documentElement, { attributes: true, attributeFilter: ["data-founder"] });
+if (companyId && demo) $("#greetDate").after(Object.assign(document.createElement("small"), { className: "demo-label", textContent: "演示任务和统计" }));
+</script>
+</body>
+</html>

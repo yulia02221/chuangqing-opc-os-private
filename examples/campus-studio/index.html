@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>校园照相室 · 拍摄意向</title>
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#main" aria-label="校园照相室首页"><span class="lens" aria-hidden="true"></span>校园照相室</a>
+    <a class="nav" href="#booking">填写拍摄意向 <span aria-hidden="true">↘</span></a>
+  </header>
+  <main id="main">
+    <section class="editorial" aria-labelledby="heading">
+      <h1 id="heading">在校园里，<br>留一张合影<span>。</span></h1>
+      <p class="lede">带上舍友，或给自己留一组照片。选好形式、地点和时间，把这次拍摄先写成一份小计划。</p>
+      <figure>
+        <img src="graduation.jpg" alt="一群毕业生在教学楼前抛起学士帽" width="1300" height="867">
+        <figcaption><span>毕业季 · 氛围参考</span><span lang="en">RUT MIIT / Unsplash</span></figcaption>
+      </figure>
+    </section>
+    <section class="plan" id="booking" aria-labelledby="plan-title">
+      <div class="form-title"><span class="mark" aria-hidden="true">✳</span><h2 id="plan-title">准备你的拍摄计划</h2></div>
+      <p class="help">本机演示。参考价待验证，日期与服务由双方另行确认。</p>
+      <noscript>请开启浏览器 JavaScript，以便在本地生成和导出草稿。</noscript>
+      <form id="intent">
+        <fieldset class="packages"><legend>拍摄形式</legend>
+          <label class="package"><input type="radio" name="package" value="portrait" checked><span class="package-text"><b>个人写真</b><small>1 人 · 30 分钟 · 5 张精修</small></span><strong>¥99</strong></label>
+          <label class="package"><input type="radio" name="package" value="friends"><span class="package-text"><b>好友合影</b><small>2–4 人 · 45 分钟 · 8 张精修</small></span><strong>¥159</strong></label>
+        </fieldset>
+        <div class="fields">
+          <label>怎么称呼你<input name="nickname" required maxlength="30" placeholder="昵称即可" autocomplete="off"></label>
+          <label>拍摄地点<input name="location" required maxlength="80" placeholder="例如：图书馆东门" autocomplete="off"></label>
+          <label>意向日期<input type="date" name="date" required></label>
+          <label>意向时段<select name="time" required><option value="">选择时段</option><option>上午</option><option>下午</option><option>傍晚</option><option>时间可商量</option></select></label>
+          <label class="wide">其他想法 <span class="optional">选填</span><textarea name="notes" rows="2" maxlength="300" placeholder="想去的场景、希望留下的画面……"></textarea></label>
+        </div>
+        <button class="action" type="submit">生成意向草稿 <span aria-hidden="true">↗</span></button>
+        <small class="privacy">资料仅在此页处理，生成草稿不会预约档期或创建订单。</small>
+      </form>
+      <section id="result" hidden aria-labelledby="draft-title" tabindex="-1">
+        <p class="done-label" role="status">✓ 草稿已生成</p>
+        <h3 id="draft-title">你的拍摄意向</h3>
+        <dl id="details"></dl>
+        <div class="result-actions"><button type="button" class="action" id="save">导出文本草稿 <span aria-hidden="true">↓</span></button><button type="button" class="back" id="edit">继续修改</button></div>
+        <p class="privacy" id="feedback" aria-live="polite">你可以下载文本留存，或返回修改。</p>
+      </section>
+    </section>
+  </main>
+  <footer><span>校园照相室</span><span>创擎 OPC OS · 本地服务案例</span></footer>
+</body>
+</html>

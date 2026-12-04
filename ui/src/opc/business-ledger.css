@@ -1,0 +1,10 @@
+.opc-business-ledger {
+  display: block;
+  inline-size: 100%;
+  block-size: max(28rem, calc(100dvh - 11.5rem));
+  border: 0;
+}
+
+@media (max-width: 680px) {
+  .opc-business-ledger { block-size: max(24rem, calc(100dvh - 9rem)); }
+}

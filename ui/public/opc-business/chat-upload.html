@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>发送聊天记录 · 创擎</title>
+  <link rel="stylesheet" href="chat-upload.css">
+  <script src="chat-transfer.js" defer></script>
+  <script src="chat-upload.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>发送聊天记录</h1>
+    <p>请选择你要发送的会话文件，或粘贴聊天文本。电脑端会先预览，再存入客户档案。</p>
+    <form id="uploadForm">
+      <label>来源<select name="source"><option>微信</option><option>飞书</option><option>其他</option></select></label>
+      <label>会话名称<input name="conversation" maxlength="160" autocomplete="off"></label>
+      <label>聊天记录文件<input id="chatExport" type="file" accept=".txt,.csv,.json,.jsonl,.html,.htm,.md"></label>
+      <label>聊天文本<textarea name="text" required maxlength="60000" rows="8"></textarea></label>
+      <button type="submit">发送到电脑</button>
+    </form>
+    <p id="uploadStatus" role="status"></p>
+  </main>
+</body>
+</html>

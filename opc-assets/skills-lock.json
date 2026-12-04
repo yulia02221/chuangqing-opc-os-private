@@ -1,0 +1,328 @@
+{
+  "teamId": "paperclipai:optional:opc:founder-studio",
+  "repositories": {
+    "BootstrappedOS": {
+      "upstream": "PancheI/BootstrappedOS",
+      "revision": "f352090c537b0919c38e4202ec47882b2ac07ad8",
+      "license": "MIT"
+    },
+    "startup-skill": {
+      "upstream": "ferdinandobons/startup-skill",
+      "revision": "a5f97c317b93caedbb49d28f20e9ec283b2ec087",
+      "license": "MIT"
+    },
+    "marketingskills": {
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT"
+    },
+    "OnePersonCompany": {
+      "upstream": "tashfeenahmed/OnePersonCompany",
+      "revision": "1a7d3a96b5dab89373fe5b7e38465057e32a94b1",
+      "license": "MIT"
+    },
+    "django-crm": {
+      "upstream": "django-crm/django-crm",
+      "revision": "f63fe8cf22bd818cea45427b48ef59da24206ff1",
+      "license": "MIT"
+    }
+  },
+  "skills": [
+    {
+      "slug": "ab-testing",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/ab-testing",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/ab-testing"
+    },
+    {
+      "slug": "ad-creative",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/ad-creative",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/ad-creative"
+    },
+    {
+      "slug": "ai-seo",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/ai-seo",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/ai-seo"
+    },
+    {
+      "slug": "analytics",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/analytics",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/analytics"
+    },
+    {
+      "slug": "attribution",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/attribution",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/attribution"
+    },
+    {
+      "slug": "chief-of-staff",
+      "upstream": "PancheI/BootstrappedOS",
+      "revision": "f352090c537b0919c38e4202ec47882b2ac07ad8",
+      "license": "MIT",
+      "originalPath": "plugins/bootstrapped-os/skills/chief-of-staff",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/chief-of-staff"
+    },
+    {
+      "slug": "churn-prevention",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/churn-prevention",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/churn-prevention"
+    },
+    {
+      "slug": "community-marketing",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/community-marketing",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/community-marketing"
+    },
+    {
+      "slug": "competitors",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/competitors",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/competitors"
+    },
+    {
+      "slug": "content-strategy",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/content-strategy",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/content-strategy"
+    },
+    {
+      "slug": "conversion-tracking",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/conversion-tracking",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/conversion-tracking"
+    },
+    {
+      "slug": "copy-editing",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/copy-editing",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/copy-editing"
+    },
+    {
+      "slug": "copywriting",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/copywriting",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/copywriting"
+    },
+    {
+      "slug": "cro",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/cro",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/cro"
+    },
+    {
+      "slug": "customer-research",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/customer-research",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/customer-research"
+    },
+    {
+      "slug": "head-of-engineering",
+      "upstream": "PancheI/BootstrappedOS",
+      "revision": "f352090c537b0919c38e4202ec47882b2ac07ad8",
+      "license": "MIT",
+      "originalPath": "plugins/bootstrapped-os-software/skills/head-of-engineering",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/head-of-engineering"
+    },
+    {
+      "slug": "launch",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/launch",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/launch"
+    },
+    {
+      "slug": "lead-magnets",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/lead-magnets",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/lead-magnets"
+    },
+    {
+      "slug": "marketing-ideas",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/marketing-ideas",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/marketing-ideas"
+    },
+    {
+      "slug": "marketing-plan",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/marketing-plan",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/marketing-plan"
+    },
+    {
+      "slug": "offers",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/offers",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/offers"
+    },
+    {
+      "slug": "onboarding",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/onboarding",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/onboarding"
+    },
+    {
+      "slug": "pricing",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/pricing",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/pricing"
+    },
+    {
+      "slug": "product-marketing",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/product-marketing",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/product-marketing"
+    },
+    {
+      "slug": "prospecting",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/prospecting",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/prospecting"
+    },
+    {
+      "slug": "release-gate",
+      "upstream": "PancheI/BootstrappedOS",
+      "revision": "f352090c537b0919c38e4202ec47882b2ac07ad8",
+      "license": "MIT",
+      "originalPath": "plugins/bootstrapped-os-software/skills/release-gate",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/release-gate"
+    },
+    {
+      "slug": "review-package",
+      "upstream": "PancheI/BootstrappedOS",
+      "revision": "f352090c537b0919c38e4202ec47882b2ac07ad8",
+      "license": "MIT",
+      "originalPath": "plugins/bootstrapped-os-software/skills/review-package",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/review-package"
+    },
+    {
+      "slug": "revops",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/revops",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/revops"
+    },
+    {
+      "slug": "sales-enablement",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/sales-enablement",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/sales-enablement"
+    },
+    {
+      "slug": "seo-audit",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/seo-audit",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/seo-audit"
+    },
+    {
+      "slug": "site-architecture",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/site-architecture",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/site-architecture"
+    },
+    {
+      "slug": "social",
+      "upstream": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "originalPath": "skills/social",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/social"
+    },
+    {
+      "slug": "startup-competitors",
+      "upstream": "ferdinandobons/startup-skill",
+      "revision": "a5f97c317b93caedbb49d28f20e9ec283b2ec087",
+      "license": "MIT",
+      "originalPath": "startup-competitors",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/startup-competitors"
+    },
+    {
+      "slug": "startup-design",
+      "upstream": "ferdinandobons/startup-skill",
+      "revision": "a5f97c317b93caedbb49d28f20e9ec283b2ec087",
+      "license": "MIT",
+      "originalPath": "startup-design",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/startup-design"
+    },
+    {
+      "slug": "startup-pitch",
+      "upstream": "ferdinandobons/startup-skill",
+      "revision": "a5f97c317b93caedbb49d28f20e9ec283b2ec087",
+      "license": "MIT",
+      "originalPath": "startup-pitch",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/startup-pitch"
+    },
+    {
+      "slug": "startup-positioning",
+      "upstream": "ferdinandobons/startup-skill",
+      "revision": "a5f97c317b93caedbb49d28f20e9ec283b2ec087",
+      "license": "MIT",
+      "originalPath": "startup-positioning",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/startup-positioning"
+    },
+    {
+      "slug": "task-brief",
+      "upstream": "PancheI/BootstrappedOS",
+      "revision": "f352090c537b0919c38e4202ec47882b2ac07ad8",
+      "license": "MIT",
+      "originalPath": "plugins/bootstrapped-os-software/skills/task-brief",
+      "installedPath": "packages/teams-catalog/catalog/optional/opc/founder-studio/skills/task-brief"
+    }
+  ]
+}

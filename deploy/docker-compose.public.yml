@@ -1,0 +1,68 @@
+# 创擎 OPC OS - 公网多用户部署（authenticated + public）
+# 用法见同目录《上线部署说明.md》。务必先在 .env 里填好三个必填变量。
+# 本配置不预设任何 LLM Key：每个用户注册后自行在「模型连接」里配置自己的凭证。
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: paperclip
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?请在 .env 设置 DB_PASSWORD}
+      POSTGRES_DB: paperclip
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paperclip -d paperclip"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  server:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    # 进程上限，防止员工执行子进程泄漏拖垮宿主机
+    pids_limit: 2048
+    stop_grace_period: 90s
+    expose:
+      - "3100"
+    environment:
+      DATABASE_URL: postgres://paperclip:${DB_PASSWORD:?请在 .env 设置 DB_PASSWORD}@db:5432/paperclip
+      HOST: "0.0.0.0"
+      PORT: "3100"
+      SERVE_UI: "true"
+      PAPERCLIP_HOME: "/paperclip"
+      PAPERCLIP_DEPLOYMENT_MODE: "authenticated"
+      PAPERCLIP_DEPLOYMENT_EXPOSURE: "public"
+      PAPERCLIP_PUBLIC_URL: "https://${OPC_DOMAIN:?请在 .env 设置 OPC_DOMAIN}"
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?请在 .env 设置 BETTER_AUTH_SECRET}
+      PAPERCLIP_TOOL_ACTION_SIGNING_SECRET: ${TOOL_SIGNING_SECRET:?请在 .env 设置 TOOL_SIGNING_SECRET}
+      PAPERCLIP_TELEMETRY_DISABLED: "1"
+    volumes:
+      - paperclip-data:/paperclip
+    depends_on:
+      db:
+        condition: service_healthy
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      OPC_DOMAIN: ${OPC_DOMAIN:?请在 .env 设置 OPC_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - server
+
+volumes:
+  pgdata:
+  paperclip-data:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,309 @@
+.opc-head-icon .opc-approval-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 17px;
+  padding-inline: 3px;
+  border: 1px solid var(--background);
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.opc-panel.opc-team-view {
+  padding: 0;
+  min-width: 0;
+}
+
+.opc-team-toolbar {
+  display: flex;
+  min-width: 0;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px clamp(14px, 2vw, 24px);
+  border-bottom: 1px solid var(--border);
+}
+
+.opc-team-toolbar > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 0;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.opc-team-toolbar > a:hover {
+  text-decoration: underline;
+}
+
+.opc-team-task-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.opc-team-task-title > svg {
+  flex-shrink: 0;
+}
+
+.opc-team-task-title > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.opc-team-body {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+}
+
+.opc-team-content {
+  min-width: 0;
+  flex: 1;
+  padding: clamp(14px, 2vw, 24px);
+}
+
+.opc-team-content[data-task-detail]:has([data-task-chat-shell]) {
+  height: clamp(480px, 67dvh, 900px);
+}
+
+.opc-team-body:has([data-task-chat-shell]) {
+  align-items: stretch;
+}
+
+.opc-team-content[data-task-detail] {
+  overflow: auto;
+}
+
+.opc-team-view > div:has(> [data-mobile-contextual-nav="agent"]) {
+  background: transparent;
+}
+
+/* ---- 数字员工执行过程（工具调用时间线） ---- */
+.opc-agent-timeline {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+.opc-agent-timeline-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.opc-agent-timeline-head:hover { background: var(--accent); }
+
+.opc-agent-timeline-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.opc-agent-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+  justify-content: flex-end;
+}
+
+.opc-agent-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.opc-agent-stat strong { color: var(--foreground); font-variant-numeric: tabular-nums; }
+.opc-agent-stat--ok { color: #0f7a5a; border-color: color-mix(in srgb, #0f7a5a 30%, transparent); }
+.opc-agent-stat--ok strong { color: #0f7a5a; }
+.opc-agent-stat--err { color: #b42318; border-color: color-mix(in srgb, #b42318 30%, transparent); }
+.opc-agent-stat--err strong { color: #b42318; }
+
+.opc-agent-timeline-body {
+  min-width: 0;
+  padding: 0 11px 11px;
+  border-top: 1px solid var(--border);
+}
+
+.opc-agent-timeline-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.opc-agent-timeline-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+.opc-agent-timeline-modes { display: inline-flex; gap: 4px; }
+
+.opc-agent-timeline-modes button {
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.opc-agent-timeline-modes button.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.opc-agent-timeline-note {
+  margin: 0 0 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  color: var(--muted-foreground);
+  font-size: 11.5px;
+}
+
+.opc-agent-timeline-note strong { color: var(--foreground); }
+
+.opc-agent-transcript {
+  max-height: 46dvh;
+  overflow: auto;
+}
+
+.opc-agent-spin { animation: opc-agent-rotate 1s linear infinite; }
+@keyframes opc-agent-rotate { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .opc-agent-spin { animation: none; }
+}
+
+/* ---- 每员工独立模型配置 ---- */
+.opc-employee-models {
+  margin: 18px 0 4px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.opc-employee-models-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.opc-employee-models-head p {
+  margin: 5px 0 12px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.opc-employee-models-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.opc-employee-model-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--background);
+}
+
+.opc-employee-model-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.opc-employee-model-name strong { font-size: 13px; }
+.opc-employee-model-name span {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-family: ui-monospace, monospace;
+}
+
+.opc-employee-model-field { display: grid; gap: 4px; }
+.opc-employee-model-field > span {
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+.opc-employee-model-field select,
+.opc-employee-model-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: inherit;
+  font-size: 12px;
+}
+
+.opc-employee-model-card > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.opc-employee-model-card > button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}

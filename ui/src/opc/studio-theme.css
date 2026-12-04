@@ -1,0 +1,177 @@
+/* The OPC palette also reaches menus and dialogs portaled to the document. */
+html[data-opc-theme=studio] {
+  color-scheme: light;
+  --background: #f6f5f2;
+  --foreground: #242321;
+  --card: #fdfcf9;
+  --card-foreground: var(--foreground);
+  --popover: #fffefa;
+  --popover-foreground: var(--foreground);
+  --muted: #edebe7;
+  --muted-foreground: #5e5b57;
+  --accent: #e8e5df;
+  --accent-foreground: var(--foreground);
+  --secondary: #efede8;
+  --secondary-foreground: var(--foreground);
+  --primary: #9c382a;
+  --primary-foreground: #fff8f2;
+  --border: #d8d5ce;
+  --input: #c5bfb6;
+  --ring: #a64a3b;
+  --opc-canvas: #eae8e3;
+  --opc-work-top: var(--background);
+  --opc-sheen: rgb(255 255 255 / 72%);
+  --opc-backlight: rgb(255 255 255 / 75%);
+  --opc-light-core: rgb(255 255 255 / 96%);
+  --opc-light-halo: rgb(255 255 255 / 79%);
+  --opc-particle-dark: #f0f1f4;
+  --opc-particle-light: #786e66;
+  --opc-panel-top: rgb(255 254 251 / 84%);
+  --opc-panel-bottom: rgb(244 242 237 / 94%);
+  --opc-panel-shadow: 0 14px 28px -20px rgb(53 42 33 / 28%);
+  --opc-selection: #f4e6e1;
+  --opc-link: #9a3f31;
+  --opc-positive: #316445;
+  --opc-positive-bg: #e7efe8;
+  --opc-warning: #77511f;
+  --opc-warning-bg: #f6edd8;
+  --opc-negative: #a33832;
+  --opc-negative-bg: #f9e9e6;
+  --opc-brand-surface: #36332f;
+  --opc-brand-ink: #fff8ef;
+  --opc-scrim: rgb(22 20 19 / 40%);
+  --opc-overlay-shadow: 0 14px 46px rgb(36 29 23 / 18%);
+  --opc-frame-radius: 1rem;
+  --opc-card-radius: .875rem;
+  --opc-frame-gap: clamp(.5rem, 1vw, .9375rem);
+  --opc-sidebar-width: 13.75rem;
+  --opc-main-padding: clamp(.875rem, 2.6vw, 2.625rem);
+  --opc-heading-size: 2rem;
+  --opc-heading-mobile-size: 1.5rem;
+  --opc-nav-row-height: calc(var(--spacing) * 8);
+  --opc-nav-row-gap: var(--spacing);
+  --opc-nav-connector-ink: black;
+  --opc-nav-layout-time: 320ms;
+  --opc-nav-fade-time: 190ms;
+  --opc-nav-ease: cubic-bezier(.2,.68,.2,1);
+  --opc-view-time: 240ms;
+  --opc-view-offset: calc(var(--spacing) * -1.75);
+  --opc-view-start-opacity: .84;
+  --font-sans: Inter, "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+html[data-opc-theme=studio].dark {
+  color-scheme: dark;
+  --opc-nav-connector-ink: white;
+  --background: #151517;
+  --foreground: #f0efed;
+  --card: #222224;
+  --popover: #242426;
+  --muted: #28282c;
+  --muted-foreground: #b4b1af;
+  --accent: #303033;
+  --secondary: #27272a;
+  --primary: #ff947f;
+  --primary-foreground: #271310;
+  --border: #3a393c;
+  --input: #565356;
+  --ring: #f18b76;
+  --opc-canvas: #080809;
+  --opc-work-top: #0d0d0f;
+  --opc-sheen: rgb(239 240 243 / 14%);
+  --opc-backlight: rgb(231 232 238 / 5%);
+  --opc-light-core: rgb(236 237 242 / 68%);
+  --opc-light-halo: rgb(216 219 229 / 20%);
+  --opc-panel-top: rgb(44 44 48 / 72%);
+  --opc-panel-bottom: rgb(23 23 26 / 92%);
+  --opc-panel-shadow: 0 14px 30px -18px rgb(0 0 0 / 74%);
+  --opc-selection: #372926;
+  --opc-link: #ff9b87;
+  --opc-positive: #a9d3ad;
+  --opc-positive-bg: #25352b;
+  --opc-warning: #e2bd7d;
+  --opc-warning-bg: #3b3023;
+  --opc-negative: #ffb3a6;
+  --opc-negative-bg: #442b28;
+  --opc-brand-surface: #2c2a2b;
+  --opc-brand-ink: #ffd8cc;
+  --opc-scrim: rgb(0 0 0 / 62%);
+  --opc-overlay-shadow: 0 14px 46px rgb(0 0 0 / 36%);
+}
+html[data-opc-theme=studio] {
+  --muted-highlight: var(--accent);
+  --muted-alt: var(--secondary);
+  --background-alt: var(--card);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --primary-sidebar-background: var(--sidebar);
+  --agent-detail-tile: var(--card);
+  --agent-detail-tile-hover: var(--accent);
+  --agent-detail-tile-chip: var(--muted);
+  --agent-detail-tile-input: var(--background);
+  --agent-detail-control-bg: var(--card);
+  --agent-detail-control-border: var(--border);
+  --agent-detail-switch-off: var(--input);
+  --agent-detail-table-head: var(--muted);
+  --opc-work-surface: linear-gradient(164deg, var(--opc-work-top) 18%, var(--opc-canvas) 85%);
+  --opc-sidebar-surface: linear-gradient(155deg, var(--opc-backlight), transparent 40%), linear-gradient(170deg, var(--sidebar), var(--opc-canvas));
+  --opc-panel-surface: linear-gradient(151deg, var(--opc-panel-top), var(--opc-panel-bottom));
+  --studio-rim: var(--border);
+  --studio-glass: var(--opc-panel-surface);
+  --studio-shadow: inset 0 1px 0 var(--opc-sheen);
+  --studio-photo: var(--opc-work-surface);
+  color: var(--foreground);
+  background: var(--background);
+}
+html[data-opc-theme=studio] .paperclip-app-shell {
+  background: var(--opc-canvas);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+.paperclip-app-shell > .app-main-row {
+  padding: var(--opc-frame-gap);
+  gap: var(--opc-frame-gap);
+}
+.app-main-row > .app-content-column,
+.app-main-row > [data-secondary-sidebar],
+html[data-opc-theme=studio] .app-main-row .sidebar-shell-panel {
+  background: var(--opc-work-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--opc-frame-radius);
+  box-shadow: var(--studio-shadow);
+}
+.app-main-row > .app-content-column { overflow: clip; }
+.app-main-row .app-breadcrumb { background: var(--background); }
+.app-main-row .sidebar-shell-panel :is(.opc-native, .opc-sidebar, [data-secondary-sidebar]),
+.app-main-row .sidebar-shell-panel > [data-sidebar-account] { background: transparent; }
+.app-main-row .app-content-row [data-secondary-sidebar] { background: var(--background); }
+.app-main-row main :where(input, textarea, select):not([type=checkbox], [type=radio], [type=range], [type=color]),
+.app-main-row :is([data-slot=card], [data-slot=dialog-content], [data-slot=sheet-content]) { color: var(--foreground); }
+html[data-opc-theme=studio] :is(input, textarea, [data-slot=input], [data-slot=textarea])::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+html[data-opc-theme=studio] ::selection { color: var(--foreground); background: var(--opc-selection); }
+.opc-access {
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+  color: var(--foreground);
+  background: var(--opc-work-surface);
+}
+.opc-access > .mx-auto { width: calc(100% - 2rem); }
+.opc-access > .min-h-screen.bg-background { background: transparent; }
+.opc-access :is([data-slot=card], .opc-handoff > div),
+.opc-access > .mx-auto:not(:has([data-slot=card])) {
+  border: 1px solid var(--border);
+  background: var(--opc-panel-surface);
+  border-radius: var(--opc-card-radius);
+  box-shadow: var(--studio-shadow);
+}
+.opc-access > .mx-auto:not(:has([data-slot=card])), .opc-handoff > div { padding: clamp(1.25rem, 3vw, 2.5rem); }
+.opc-handoff { min-height: 100dvh; }
+@media (max-width: 960px) {
+  html[data-opc-theme=studio] { --opc-sidebar-width: 12.5rem; }
+}

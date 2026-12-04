@@ -1,0 +1,40 @@
+{
+  "sample": [
+    {
+      "role": "chief",
+      "source": "skills/chief-of-staff/SKILL.md",
+      "section": "Decision rules",
+      "result": "待创始人决定（是／否）。是否批准优先验证校园个人写真，首轮现金预算为 0 元？建议批准。研究员负责访谈，招募须经创始人另行确认。完成标准为整理 5 份获准记录的访谈纪要，汇总受访者实际采用的替代办法和付费行为，再由创始人决定是否试卖。"
+    },
+    {
+      "role": "research",
+      "source": "skills/startup-design/references/customer-interview.md",
+      "section": "The interview structure (25-30 minutes)",
+      "result": "访谈提纲草稿（当前 0 次访谈）。\n1. 你上一次想在校园里拍一组个人照片是什么时候？从有这个想法到最后怎么处理，能按顺序讲讲吗？\n2. 那一次你实际找过哪些人或服务，最后怎么选的？如果付了钱，付了多少，买到了什么？"
+    },
+    {
+      "role": "product",
+      "source": "skills/task-brief/SKILL.md",
+      "section": "Quality bar",
+      "result": "验收条件草稿。用测试联系方式提交一个可预约时段，验证系统恰好生成一条状态为「待确认」的预约记录，且页面显示「已收到预约申请，拍摄时间待确认」。"
+    },
+    {
+      "role": "growth",
+      "source": "skills/copywriting/references/copy-frameworks.md",
+      "section": "Audience-Focused",
+      "result": "「想在校园里拍一组个人写真？选个时间，提交预约申请。」（校园摄影预约页首屏草稿，以演示输入的摄影技能为依据，入口为预约表单，待创始人审核。）"
+    },
+    {
+      "role": "finance",
+      "source": "skills/pricing/SKILL.md",
+      "section": "Initial Pricing — \"Pick a Price You Can Learn From\"",
+      "result": "待验证假设。校园个人写真按次报价人民币 99 元，包含 30 分钟拍摄和 5 张精修。假设首批收到同一报价的 5 位目标客户中，至少 1 位会实际付款。报价与测试门槛均为演示设定，待创始人批准。当前订单金额和实收金额留空，试卖后按订单与收款凭证分列。"
+    },
+    {
+      "role": "review",
+      "source": "skills/release-gate/SKILL.md",
+      "section": "The process",
+      "result": "发布前验收步骤（待验证）。在桌面和 390 像素宽的浏览器中，从页面顶部滚动到底部，各用一组测试资料走完首次预约。若连接外部服务，在首次加载前拦截并模拟外部请求。留存两种宽度下的提交结果截图及对应预约记录，核对每次提交恰好生成一条「待确认」记录，且页面显示相应提示。"
+    }
+  ]
+}

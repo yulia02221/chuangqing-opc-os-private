@@ -1,0 +1,63 @@
+.opc-employee {
+  --ink: var(--foreground); --muted-text: var(--muted-foreground); --line: var(--border);
+  --paper: var(--background); --forest: var(--primary);
+  --employee-edge: var(--studio-shadow);
+  --employee-glass: var(--opc-panel-surface);
+  height: 100dvh; min-height: 0; display: flex; flex-direction: column; gap: 12px;
+  padding: clamp(12px, 2.3vh, 25px) max(2vw, calc((100vw - 1470px) / 2));
+  color: var(--foreground); font-family: "Inter", "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: var(--opc-canvas);
+}
+.opc-employee-bar, .opc-employee-main, .opc-employee [data-contextual-sidebar=agent],
+.opc-employee-body > div:has(> [data-mobile-contextual-nav=agent]) {
+  background: var(--employee-glass); border: 1px solid var(--border);
+  box-shadow: var(--employee-edge);
+}
+.opc-employee-bar { position: relative; z-index: 3; display: flex; align-items: center; gap: 18px; border-radius: 35px; min-height: 64px; padding: 6px 15px 6px 19px; }
+.opc-employee-bar .opc-brand { gap: 8px; color: var(--foreground); text-decoration: none; }
+.opc-employee-bar .opc-brand-mark { width: 35px; height: 35px; border-radius: 50%; background: var(--primary); }
+.opc-employee-bar .opc-brand em { color: var(--muted-foreground); }
+.opc-employee-bar .opc-switch-wrap { margin: 0; border-left: 1px solid var(--line); padding-left: 16px; }
+.opc-employee-bar .opc-company { min-height: 40px; background: transparent; border: 0; width: auto; }
+.opc-employee-bar .opc-company-name small { color: var(--muted-foreground); }
+.opc-employee-bar .opc-switch-menu { background: var(--popover); min-width: 195px; }
+.opc-employee-path, .opc-employee-back { display: flex; align-items: center; gap: 8px; white-space: nowrap; text-decoration: none; }
+.opc-employee-path { font-size: 13px; color: var(--muted-foreground); }
+.opc-employee-path strong { color: var(--foreground); }
+.opc-employee-back { margin-inline-start: auto; font-size: 13px; font-weight: 600; padding: 8px 15px; color: var(--foreground); border-radius: var(--radius-md); background: var(--card); border: 1px solid var(--border); }
+.opc-employee-bar a:hover { color: var(--primary); }
+.opc-employee-body { display: flex; flex: 1; min-height: 0; min-width: 0; }
+.opc-employee [data-contextual-sidebar=agent] { flex: 0 0 clamp(166px, 15vw, 210px); margin-right: 12px; border-radius: 23px; padding-block: 9px; overflow: auto; }
+.opc-employee [data-slot=contextual-sidebar-section-label] { color: var(--muted-foreground); letter-spacing: .04em; font-weight: 650; }
+.opc-employee [data-contextual-sidebar=agent] nav a { border-radius: 20px; min-height: 37px; font-size: .9375rem; }
+.opc-employee :is([data-contextual-sidebar=agent] nav, [data-mobile-contextual-nav=agent]) a:not([aria-current=page]) { color: var(--foreground); }
+.opc-employee :is([data-contextual-sidebar=agent] nav, [data-mobile-contextual-nav=agent]) a:not([aria-current=page]):hover { background: var(--accent); }
+.opc-employee [data-contextual-sidebar=agent] nav a[aria-current=page], .opc-employee [data-mobile-contextual-nav] a[aria-current=page] { color: var(--foreground); background: var(--opc-selection); }
+.opc-employee-main { flex: 1; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; outline: 0;
+  padding: clamp(20px, 2.5vw, 38px); border-radius: var(--opc-frame-radius); scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.opc-employee-main .agent-settings-content { max-width: 1160px; }
+.opc-employee .agent-instruction-text {
+  font-family: inherit; font-size: 1rem; line-height: 1.8; color: var(--foreground);
+  overflow-wrap: anywhere; tab-size: 4;
+}
+.opc-employee-main [data-agent-tile] { border: 1px solid var(--border); border-radius: var(--opc-card-radius); box-shadow: var(--employee-edge); }
+.opc-employee-main [role=radio][aria-checked=true] { outline: 2px solid var(--primary); outline-offset: -2px; background: var(--opc-selection); }
+.opc-employee-main [data-slot=button] { border-radius: 18px; }
+.opc-employee-main :is(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.opc-employee[data-mobile=true] { padding: max(7px, env(safe-area-inset-top)) 7px max(7px, env(safe-area-inset-bottom)); gap: 7px; }
+.opc-employee[data-mobile=true] .opc-employee-bar { min-height: 49px; padding: 4px 9px; gap: 10px; }
+.opc-employee[data-mobile=true] .opc-brand em, .opc-employee[data-mobile=true] .opc-company-name { display: none; }
+.opc-employee[data-mobile=true] .opc-switch-wrap { padding-inline-start: 6px; }
+.opc-employee[data-mobile=true] .opc-company { padding: 2px; gap: 3px; }
+.opc-employee[data-mobile=true] .opc-company-icon { width: 24px; height: 26px; }
+.opc-employee[data-mobile=true] .opc-employee-back { padding: 6px 9px; font-size: 12px; }
+.opc-employee[data-mobile=true] .opc-employee-body { flex-direction: column; gap: 7px; }
+.opc-employee-body > div:has(> [data-mobile-contextual-nav=agent]) { border-radius: 20px; min-width: 0; }
+.opc-employee [data-mobile-contextual-nav=agent] a { border-radius: 16px; font-size: .875rem; }
+.opc-employee[data-mobile=true] .opc-employee-main { padding: 18px 13px; border-radius: 20px; }
+@media (max-width: 410px) {
+  .opc-employee-path > a, .opc-employee-path > svg { display: none; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .opc-employee { --employee-glass: var(--background); }
+}

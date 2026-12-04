@@ -1,0 +1,75 @@
+
+.maitian-analysis { display: grid; gap: 1rem; min-width: 0; }
+.maitian-controls, .maitian-rotation { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.maitian-controls { justify-content: flex-end; }
+.maitian-account { flex-wrap: wrap; }
+.maitian-account > span:first-child { flex: 1; overflow-wrap: anywhere; }
+.maitian-kpi :is(span,small), .maitian-platform :is(dt,small), .maitian-insights small,
+.maitian-episode p, .maitian-chart-labels, .maitian-chart-empty, .maitian-orders small, .maitian-sale-periods dt { color: var(--muted-foreground); }
+.maitian-main { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+.maitian-main > section { min-width: 0; }
+.maitian-episode { display: flex; gap: .75rem; align-items: center; }
+.maitian-episode h3 { font-size: 1.45rem; line-height: 1.25; letter-spacing: -.025em; font-weight: 720; overflow-wrap: anywhere; }
+.maitian-episode p { display: flex; flex-wrap: wrap; gap: .3rem .75rem; font-size: .8rem; margin-block-start: .35rem; }
+.maitian-cover { width: 4rem; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius); }
+.maitian-selectors { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: .5rem; margin-block: .85rem; }
+.maitian-selectors label { display: grid; gap: .25rem; font-size: .8rem; color: var(--muted-foreground); min-width: 0; }
+.maitian-analysis select { max-width: 100%; width: 100%; padding: .4rem .5rem; color: var(--foreground); background: var(--background); border: 1px solid var(--border); border-radius: var(--radius); }
+.maitian-kpis, .maitian-days, .maitian-sale-periods { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; }
+.maitian-kpis.is-four { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.maitian-kpi, .maitian-days > div { min-width: 0; display: grid; align-content: start; gap: .25rem; padding: .6rem; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius); overflow-wrap: anywhere; }
+.maitian-kpi span, .maitian-kpi small, .maitian-days small, .maitian-chart-labels, .maitian-chart-legend { font-size: .75rem; }
+.maitian-kpi strong { font-size: 1.3rem; line-height: 1.19; font-weight: 730; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.maitian-kpi small { color: var(--opc-link); }
+.maitian-published { display: flex; flex-wrap: wrap; gap: .4rem .7rem; margin-block: .75rem; }
+.maitian-published > span, .maitian-published a, .maitian-chart-legend span, .maitian-platform h3, .maitian-age { display: inline-flex; align-items: center; gap: .3rem; }
+.maitian-published > span { font-size: .75rem; }
+.maitian-published small { color: var(--muted-foreground); }
+.maitian-published i, .maitian-chart-legend i, .maitian-platform i { inline-size: .48rem; block-size: .48rem; flex: 0 0 auto; border-radius: 100%; background: var(--maitian-series); }
+.maitian-composition { display: flex; min-height: .48rem; overflow: hidden; border-radius: var(--radius); background: var(--muted); margin-block: .65rem; }
+.maitian-composition span { min-width: 0; background: var(--maitian-series); }
+.maitian-days { margin-block-start: .65rem; }
+.maitian-day-track, .maitian-day-track > div { display: flex; min-height: .25rem; overflow: hidden; border-radius: var(--radius); }
+.maitian-day-track { background: var(--muted); }
+.maitian-day-track span { background: var(--maitian-series); }
+.maitian-fan-total { display: grid; margin-block: .2rem .68rem; }
+.maitian-fan-total small { color: var(--muted-foreground); }
+.maitian-fan-total strong { font-size: 2.1rem; font-variant-numeric: tabular-nums; line-height: 1.2; font-weight: 750; letter-spacing: -.03em; }
+.maitian-fan-deltas { margin-block-end: .85rem; }
+.maitian-chart { min-width: 0; }
+.maitian-chart svg { display: block; width: 100%; height: auto; color: var(--muted-foreground); overflow: visible; }
+.maitian-chart svg text { font-size: .7rem; fill: currentColor; }
+.maitian-gridline { stroke: var(--border); vector-effect: non-scaling-stroke; }
+.maitian-area { fill: var(--maitian-series); opacity: .28; }
+.maitian-line { stroke: var(--maitian-series); stroke-width: 1.75; fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.maitian-dot { fill: var(--maitian-series); }
+.maitian-probe { stroke: var(--muted-foreground); stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.maitian-chart-labels, .maitian-chart-legend { display: flex; gap: .25rem .65rem; justify-content: space-between; flex-wrap: wrap; }
+.maitian-chart-legend { justify-content: flex-start; margin-block-start: .6rem; }
+.maitian-chart-empty { text-align: center; padding-block: 1.6rem; }
+.maitian-age { margin-block-start: .75rem; font-size: .82rem; }
+.maitian-insights { display: grid; gap: .65rem; }
+.maitian-insights li { display: flex; gap: .65rem; align-items: flex-start; border-block-end: 1px solid var(--border); padding-block-end: .6rem; }
+.maitian-insights li:last-child { border-block-end: 0; padding-block-end: 0; }
+.maitian-insights li > div, .maitian-orders small { display: grid; gap: .15rem; }
+.maitian-insights small { font-size: .8rem; }
+.maitian-platforms { display: grid; gap: .55rem; grid-template-columns: repeat(auto-fit,minmax(9rem,1fr)); }
+.maitian-platform, .maitian-sale-periods > section { display: grid; align-content: start; min-width: 0; gap: .3rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); padding: .65rem; }
+.maitian-platform h3, .maitian-sales h3, .maitian-sale-periods h3 { font-weight: 700; font-size: .9rem; }
+.maitian-platform-number { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem; }
+.maitian-platform-number span { font-size: .75rem; color: var(--muted-foreground); }
+.maitian-platform-number b { font-size: 1.15rem; }
+.maitian-platform dl, .maitian-sale-periods dl, .maitian-orders { display: grid; gap: .3rem; }
+.maitian-platform dl > div, .maitian-sale-periods dl > div, .maitian-orders > li { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem; font-size: .75rem; }
+.maitian-platform dd, .maitian-sale-periods dd { font-weight: 650; font-variant-numeric: tabular-nums; }
+.maitian-sales { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: .75rem; margin-block-start: 1rem; }
+.maitian-orders li { padding-block: .3rem; border-block-end: 1px solid var(--border); overflow-wrap: anywhere; }
+@media (max-width: 980px) {
+  .maitian-main { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 520px) {
+  .maitian-sale-periods, .maitian-sales { grid-template-columns: minmax(0,1fr); }
+  .maitian-kpis.is-four { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .maitian-kpi strong { font-size: 1rem; }
+  .maitian-episode h3 { font-size: 1.22rem; }
+}

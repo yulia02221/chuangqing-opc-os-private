@@ -1,0 +1,61 @@
+{
+  "teamId": "paperclipai:optional:opc:founder-studio",
+  "files": [
+    {
+      "path": "agents/chief/AGENTS.md",
+      "sha256": "1482a88d171df49e028877213b0b446998ce7f1cde3bf550cc00ec4f00c496c9"
+    },
+    {
+      "path": "skills/chief-of-staff/SKILL.md",
+      "sha256": "51ca7da5fa2e5f3c9be6fa9a7044d7cfa8172694dc4cfa1ce829b01257f8dead"
+    },
+    {
+      "path": "agents/research/AGENTS.md",
+      "sha256": "ead52f9cea11b652acfa3f23eeabfdf626e2f51caf216d1415512adc1025a5ca"
+    },
+    {
+      "path": "skills/startup-design/SKILL.md",
+      "sha256": "08f5ea98d6fc7b70329e635f52789b095941bd5842ad03bc6da434af1912b8a2"
+    },
+    {
+      "path": "skills/startup-design/references/customer-interview.md",
+      "sha256": "b418c10ea3f011c97dd9ca85e614bfe917a8b40b13c4df9e68551c1e48ce4151"
+    },
+    {
+      "path": "agents/product/AGENTS.md",
+      "sha256": "d0478b04a8535d2e66f7e6962aa55c538da1f4aa657a4de68a0f2bc855c2678f"
+    },
+    {
+      "path": "skills/task-brief/SKILL.md",
+      "sha256": "873c93ef5fe38848f0c0ed031e6f8fc7c51da902c2e3c4c41c14c4d90d3eadc3"
+    },
+    {
+      "path": "agents/growth/AGENTS.md",
+      "sha256": "12976d7597abf5df8c3c29da790c1b75a76f7b1738eb329db4755e577401233b"
+    },
+    {
+      "path": "skills/copywriting/SKILL.md",
+      "sha256": "86dc0466493e8ac59ab17a8f28fd1403e2a322921ed2a8f96b2d0c442ad99d01"
+    },
+    {
+      "path": "skills/copywriting/references/copy-frameworks.md",
+      "sha256": "4db06c481a904be3e4571ad8f671532c97ec186ddf0fb8aee3e3a56ef8e3d441"
+    },
+    {
+      "path": "agents/finance/AGENTS.md",
+      "sha256": "22daebba8eedb87c95ed4f5000997db6556b21c740fdaa22b101afb76b63d857"
+    },
+    {
+      "path": "skills/pricing/SKILL.md",
+      "sha256": "4f0a939631eca1b4bbee22bf6bc88b35ac06c33bfa8e4e837c8767a4bf6f5b54"
+    },
+    {
+      "path": "agents/review/AGENTS.md",
+      "sha256": "a24cef3beae908b5ca9e2a9f4827af16a305ad60cbb4ff751bbfa5627a215c20"
+    },
+    {
+      "path": "skills/release-gate/SKILL.md",
+      "sha256": "6af03ace39e13dd87abff00fcc6d37bed0a353869a5de82b08c9f812a169ca5d"
+    }
+  ]
+}

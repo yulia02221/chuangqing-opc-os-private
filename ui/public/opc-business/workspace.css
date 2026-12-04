@@ -1,0 +1,116 @@
+/* The embedded view uses the workbench palette and the original ledger motion. */
+html[data-embedded] {
+  --bg: var(--workspace-background, #151517);
+  --ink: var(--workspace-foreground, #f0efed);
+  --ink2: var(--workspace-foreground, #f0efed);
+  --ink3: var(--workspace-muted, #aaa6a2);
+  --hair: var(--workspace-border, #3b3a3b);
+  --hair2: var(--workspace-input, #555155);
+  --rim: var(--hair);
+  --panel: var(--workspace-card, #222224);
+  --panel2: var(--workspace-card, #222224);
+  --panel3: var(--workspace-card, #222224);
+  --inner: var(--workspace-accent, #29292b);
+  --raised: var(--workspace-card, #222224);
+  --track: var(--workspace-accent, #29292b);
+  --edge-light: var(--workspace-sheen, #333335);
+  --edge-shade: transparent;
+  --gloss: var(--edge-light);
+  --amber: var(--workspace-warning, #eac785);
+  --amber-hi: var(--workspace-warning, #eac785);
+  --amber-dim: var(--workspace-warning-bg, #3b3328);
+  --led-green: var(--workspace-success, #a8d6b5);
+  --green-dim: var(--workspace-success-bg, #25392b);
+  --led-red: var(--workspace-danger, #ff9d91);
+  --red-dim: var(--workspace-danger-bg, #432c29);
+  --primary: var(--workspace-primary, #ff9580);
+  --primary-ink: var(--workspace-primary-ink, #241b17);
+  --pick: var(--workspace-selection, #372926);
+  --pick-ink: var(--ink);
+  --focus: var(--workspace-focus, #ff9580);
+  --ledger-card-radius: var(--workspace-card-radius, .875rem);
+  --ledger-control-radius: var(--workspace-control-radius, .5rem);
+}
+
+html[data-embedded] body {
+  background: transparent;
+  font-family: var(--workspace-font, Inter, "Microsoft YaHei", sans-serif);
+  font-weight: 400;
+}
+
+html[data-embedded] body::before { content: none; }
+html[data-embedded] .surround { width: 100%; padding: 0; gap: .625rem; }
+html[data-embedded] :is(.dock, .view-head) { display: none; }
+
+html[data-embedded] .topbar {
+  min-height: 2.5rem;
+  border: 0;
+  padding: 0 .25rem 0 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.ledger-context {
+  color: var(--ink3);
+  font-size: .75rem;
+}
+
+html[data-embedded] .stage {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-embedded] .stage-scroll { overscroll-behavior-y: auto; }
+html[data-embedded] .page { padding: 0 .375rem 1.5rem 0; max-width: none; }
+
+html[data-embedded] .card {
+  border-radius: var(--ledger-card-radius);
+  background: var(--workspace-surface, var(--panel2));
+  box-shadow: inset 0 1px 0 var(--edge-light);
+}
+
+html[data-embedded] :is(.btn, .icon-btn, .x-btn, input, select, textarea) {
+  border-radius: var(--ledger-control-radius);
+}
+
+html[data-embedded] .btn {
+  min-height: 2.25rem;
+  box-shadow: none;
+}
+
+html[data-embedded] .btn-ghost { background: transparent; }
+html[data-embedded] .btn-accent:hover { background: color-mix(in srgb, var(--primary) 88%, var(--ink)); }
+html[data-embedded] .btn-danger { background: var(--red-dim); border-color: var(--hair); }
+html[data-embedded] :is(.modal, .drawer, .toast) { border-radius: var(--ledger-card-radius); }
+html[data-embedded] :is(.modal, .drawer) {
+  background-color: var(--panel3);
+  box-shadow: var(--workspace-shadow, none);
+}
+html[data-embedded] :is(.modal-wrap, .overlay) { background: var(--workspace-scrim, rgba(0,0,0,.55)); }
+
+html[data-embedded] .ledger-table {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hair2) transparent;
+}
+
+.chat-import-flow { display: grid; gap: .75rem; }
+.chat-import-flow [hidden] { display: none; }
+.chat-import-flow > a { justify-self: start; text-decoration: none; }
+.chat-flow-qr { display: grid; justify-items: center; gap: .75rem; }
+.chat-flow-qr img { display: block; width: min(100%, 15rem); border-radius: .625rem; }
+.chat-flow-qr a { color: var(--workspace-link, var(--amber)); }
+.chat-feishu-controls { display: grid; gap: .625rem; }
+.chat-feishu-controls label { display: grid; gap: .25rem; }
+.chat-feishu-controls button { justify-self: start; }
+
+@media (max-width: 760px) {
+  html[data-embedded] .topbar { gap: .25rem; padding-inline-end: 0; }
+  html[data-embedded] .page { padding-inline-end: 0; }
+  html[data-embedded] .grid2 { grid-template-columns: minmax(0, 1fr); }
+  html[data-embedded] .ledger-table > table { min-inline-size: 32rem; }
+}

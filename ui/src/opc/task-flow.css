@@ -1,0 +1,19 @@
+.opc-taskflow-frame {
+  display: block;
+  width: 100%;
+  height: calc(var(--spacing) * 132);
+  border: 0;
+  color-scheme: inherit;
+}
+.opc-today-team > summary {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  cursor: pointer;
+  font-weight: 650;
+  list-style: none;
+}
+.opc-today-team > summary::-webkit-details-marker { display: none; }
+.opc-today-team > summary svg { color: var(--muted-foreground); }
+.opc-today-team[open] > summary svg { rotate: 90deg; }
+.opc-today-team .opc-panel-head { margin-top: calc(var(--spacing) * 4); }

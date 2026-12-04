@@ -1,0 +1,150 @@
+.team-canvas {
+  --team-paper: var(--card);
+  --team-line: var(--border);
+  --team-accent: var(--primary);
+  --team-soft: color-mix(in srgb, var(--primary) 9%, var(--card));
+  --team-canvas-dot: color-mix(in srgb, var(--primary) 33%, var(--background));
+  color: var(--foreground);
+  min-width: 0;
+}
+.team-canvas :is(h2,h3,p) { margin: 0; }
+.team-canvas-heading, .team-canvas-title, .team-canvas-actions,
+.team-canvas-section-title, .team-canvas-graph-title, .team-canvas-inspect-id {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.team-canvas-heading { justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.2rem; }
+.team-canvas-title { gap: .85rem; }
+.team-canvas-title h2 { font-size: 1.35rem; font-weight: 650; letter-spacing: -.035em; }
+.team-canvas-title p, .team-canvas-candidates { font-size: .81rem; color: var(--muted-foreground); }
+.team-canvas-heading-icon, .team-canvas-symbol {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: .9rem;
+}
+.team-canvas-heading-icon { background: var(--team-soft); border: 1px solid var(--team-line); color: var(--team-accent); }
+.team-canvas-actions { flex-wrap: wrap; gap: .45rem; }
+.team-canvas-fields {
+  display: grid;
+  grid-template-columns: minmax(11rem,.8fr) minmax(14rem,1.4fr);
+  gap: 1rem;
+  margin: 0 0 1.1rem;
+}
+.team-canvas .opc-field { min-width: 0; gap: .32rem; }
+.team-canvas .opc-field > span { font-size: .81rem; color: var(--foreground); }
+.team-canvas .opc-field :is(input,textarea) { border: 1px solid var(--input); background: var(--team-paper); }
+.team-canvas-fields .opc-field textarea { height: 2.45rem; min-height: 2.45rem; resize: vertical; }
+.team-canvas-fields .opc-field input { height: 2.45rem; }
+.team-canvas-workspace {
+  display: grid;
+  grid-template-columns: minmax(11rem, 23%) minmax(0,1fr);
+  overflow: hidden;
+  border: 1px solid var(--team-line);
+  background: var(--team-paper);
+  border-radius: 1rem;
+}
+.team-canvas-roster { display: flex; flex-direction: column; min-width: 0; padding: .95rem .75rem; border-right: 1px solid var(--team-line); }
+.team-canvas-section-title { margin: 0 .2rem .8rem; }
+.team-canvas-section-title svg, .team-canvas-graph-title svg { color: var(--team-accent); }
+.team-canvas :is(.team-canvas-section-title,.team-canvas-graph-title) h3 { font-size: .92rem; font-weight: 650; }
+.team-canvas-section-title > span, .team-canvas-graph-title > span { font-size: .72rem; color: var(--muted-foreground); }
+.team-canvas-section-title > span { padding: .04rem .42rem; border-radius: 1rem; background: var(--team-soft); color: var(--team-accent); }
+.team-canvas-search { position: relative; display: block; margin-bottom: .55rem; }
+.team-canvas-search > svg { position: absolute; left: .56rem; top: 50%; transform: translateY(-50%); color: var(--muted-foreground); }
+.team-canvas .team-canvas-search input { width: 100%; height: 2.1rem; padding-left: 1.85rem; font-size: .75rem; }
+.team-canvas-roster ul { list-style: none; padding: 0; margin: 0; overflow-y: auto; max-height: 22rem; scrollbar-width: thin; }
+.team-canvas-roster li { display: flex; min-width: 0; align-items: center; gap: .3rem; border-radius: .58rem; padding: .4rem .12rem; cursor: grab; }
+.team-canvas-roster li:hover, .team-canvas-roster li:focus-within { background: var(--team-soft); }
+.team-canvas-grip { color: var(--muted-foreground); opacity: .7; }
+.team-canvas-identity, .team-canvas-person > div, .team-canvas-inspect-id > div { display: grid; min-width: 0; }
+.team-canvas-identity { flex: 1; }
+.team-canvas [data-slot=agent-avatar] { border-radius: 50%; background: var(--team-soft); overflow: hidden; }
+.team-canvas-identity strong, .team-canvas-person strong, .team-canvas-inspect-id strong { color: var(--foreground); font-size: .84rem; font-weight: 650; }
+.team-canvas-identity small, .team-canvas-person small, .team-canvas-inspect-id small { color: var(--muted-foreground); font-size: .72rem; }
+.team-canvas-identity :is(strong,small), .team-canvas-person :is(strong,small), .team-canvas-center strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.team-canvas-roster-action {
+  display: grid;
+  flex: 0 0 1.85rem;
+  height: 1.85rem;
+  place-items: center;
+  border: 1px solid var(--team-line);
+  border-radius: .6rem;
+  color: var(--team-accent);
+  background: var(--team-paper);
+}
+.team-canvas-roster-action[data-joined=true] { background: var(--team-soft); border-color: transparent; }
+.team-canvas-roster .team-canvas-empty { padding: .75rem .3rem; color: var(--muted-foreground); font-size: .8rem; }
+.team-canvas-graph { min-width: 0; }
+.team-canvas-graph-title { padding: .65rem 1rem; border-bottom: 1px solid var(--team-line); }
+.team-canvas-graph-title > span { margin-left: auto; }
+.team-canvas-stage {
+  height: clamp(19rem, 42vh, 32rem);
+  background: color-mix(in srgb, var(--background) 64%, var(--team-paper));
+  --xy-edge-stroke-default: color-mix(in srgb, var(--team-accent) 58%, var(--team-paper));
+  --xy-edge-stroke-width-default: 1.8;
+  --xy-edge-stroke-selected-default: var(--team-accent);
+  --xy-connectionline-stroke-default: var(--team-accent);
+  --xy-controls-button-background-color-default: var(--team-paper);
+  --xy-controls-button-background-color-hover-default: var(--team-soft);
+  --xy-controls-button-color-default: var(--foreground);
+  --xy-controls-button-border-color-default: var(--team-line);
+}
+.team-canvas-stage .react-flow__controls { overflow: hidden; border-radius: .55rem; border: 1px solid var(--team-line); box-shadow: var(--shadow-sm); }
+.team-canvas-stage .react-flow { --xy-edge-stroke: var(--team-canvas-dot); --xy-edge-stroke-width: 1.7; --xy-edge-stroke-selected: var(--team-accent); }
+.team-canvas-stage .react-flow__handle { width: .7rem; height: .7rem; background: var(--team-accent); border: 2px solid var(--team-paper); }
+.team-canvas .team-canvas-center, .team-canvas .team-canvas-person {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  border-radius: .9rem;
+  box-shadow: var(--shadow-md);
+}
+.team-canvas-center {
+  width: 13.4rem;
+  padding: .7rem .85rem;
+  color: var(--primary-foreground);
+  border: 1px solid var(--team-accent);
+  background: linear-gradient(125deg, color-mix(in srgb, var(--team-accent) 81%, var(--foreground)), var(--team-accent));
+}
+.team-canvas-center > div:not(.team-canvas-symbol) { min-width: 0; }
+.team-canvas-symbol { flex: 0 0 2.35rem; height: 2.35rem; border: 1px solid color-mix(in srgb,var(--primary-foreground) 27%, transparent); background: color-mix(in srgb,var(--primary-foreground) 9%, transparent); }
+.team-canvas-center span, .team-canvas-center small { display: block; font-size: .65rem; opacity: .84; }
+.team-canvas-center strong { max-width: 8.6rem; font-size: 1rem; font-weight: 650; }
+.team-canvas-stage[data-hover-center=true] .team-canvas-center,
+.team-canvas-stage .react-flow__node.selected > div:is(.team-canvas-person,.team-canvas-center) {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.team-canvas-person { width: 10.9rem; min-height: 3.6rem; padding: .45rem .62rem; border: 1px solid var(--team-line); background: var(--team-paper); }
+.team-canvas-person[data-joined=false] { border-style: dashed; box-shadow: none; }
+.team-canvas p.team-canvas-hint { display: flex; align-items: flex-start; gap: .4rem; border-top: 1px solid var(--team-line); padding: .5rem .75rem; color: var(--muted-foreground); font-size: .75rem; }
+.team-canvas-hint svg { margin-top: .12rem; }
+.team-canvas-inspector { display: grid; grid-template-columns: minmax(8rem,.65fr) minmax(11rem,1.4fr) auto; align-items: center; gap: 1rem; margin-top: .8rem; border: 1px solid var(--team-line); border-radius: .85rem; background: var(--team-paper); padding: .65rem .9rem; }
+.team-canvas .team-canvas-candidates { margin-top: .5rem; }
+.team-canvas .opc-alert { margin: .65rem 0; }
+@media (max-width: 800px) {
+  .team-canvas-inspector { grid-template-columns: auto 1fr; gap: .55rem; }
+  .team-canvas-inspector .team-canvas-actions { grid-column: 1 / -1; justify-content: flex-end; }
+}
+@media (max-width: 640px) {
+  .team-canvas-heading { align-items: flex-start; gap: .75rem; }
+  .team-canvas-fields, .team-canvas-workspace, .team-canvas-inspector { grid-template-columns: minmax(0,1fr); }
+  .team-canvas-fields { gap: .55rem; }
+  .team-canvas-roster { padding: .6rem .7rem; border-right: 0; border-bottom: 1px solid var(--team-line); }
+  .team-canvas-roster ul { display: flex; overflow-x: auto; gap: .3rem; }
+  .team-canvas-roster li { flex: 0 0 9.4rem; }
+  .team-canvas-roster-action { height: 2.3rem; flex-basis: 2.1rem; }
+  .team-canvas-roster .team-canvas-grip { display: none; }
+  .team-canvas-heading-icon { width: 2.45rem; height: 2.45rem; }
+  .team-canvas-stage { height: 21rem; }
+  .team-canvas-stage .react-flow__handle { width: 1rem; height: 1rem; }
+}

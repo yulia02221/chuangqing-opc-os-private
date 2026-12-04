@@ -1,0 +1,147 @@
+.opc-chat-input {
+  --opc-chat-input-editor-height: calc(var(--spacing) * 14);
+  --opc-chat-input-action-size: calc(var(--spacing) * 8);
+  --opc-chat-input-padding: calc(var(--spacing) * 2);
+  position: relative;
+  flex: 0 0 auto;
+  inline-size: 100%;
+  max-inline-size: calc(var(--spacing) * 120);
+  min-inline-size: 0;
+  margin-inline: auto;
+  padding: var(--opc-chat-input-padding);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--spacing) * 6);
+  background-color: var(--card);
+  box-shadow: var(--shadow-sm);
+  transition: max-inline-size 280ms cubic-bezier(.2,.75,.25,1), border-color 160ms ease;
+}
+
+.opc-chat-input--wide {
+  max-inline-size: none;
+}
+
+.opc-chat-input:focus-within {
+  border-color: color-mix(in srgb, var(--ring) 50%, var(--border));
+}
+
+.opc-chat-input:is([data-tone="ask"], [data-pending-work-mode="ask"]) {
+  background-color: color-mix(in srgb, var(--accent) 30%, var(--card));
+}
+
+.opc-chat-input:is([data-tone="planning"], [data-pending-work-mode="planning"]) {
+  background-color: color-mix(in srgb, var(--accent) 50%, var(--card));
+}
+
+.opc-chat-input__editor .paperclip-mdxeditor-content,
+textarea.opc-chat-input__editor {
+  min-block-size: var(--opc-chat-input-editor-height);
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2);
+  line-height: 1.5;
+  caret-color: var(--primary);
+}
+
+textarea.opc-chat-input__editor {
+  display: block;
+  inline-size: 100%;
+  max-block-size: min(30dvh, calc(var(--spacing) * 40));
+  overflow-y: auto;
+  resize: none;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  outline: none;
+}
+
+textarea.opc-chat-input__editor::placeholder {
+  color: var(--muted-foreground);
+}
+
+textarea.opc-chat-input__editor--fit {
+  field-sizing: content;
+}
+
+.opc-chat-input__actions {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing);
+  margin-block-start: var(--spacing);
+}
+
+.opc-chat-input__tools {
+  display: flex;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing);
+}
+
+.opc-chat-input .opc-chat-input__action {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  inline-size: var(--opc-chat-input-action-size);
+  block-size: var(--opc-chat-input-action-size);
+  min-inline-size: var(--opc-chat-input-action-size);
+  min-block-size: var(--opc-chat-input-action-size);
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.opc-chat-input .opc-chat-input__action:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 88%, var(--foreground));
+}
+
+.opc-chat-input .opc-chat-input__action:disabled {
+  opacity: .46;
+}
+
+.opc-chat-input .opc-chat-input__action:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.opc-chat-input[data-compact]:not(:focus-within, :has([aria-expanded="true"], [data-state="open"])) {
+  --opc-chat-input-editor-height: var(--opc-chat-input-action-size);
+  --opc-chat-input-action-space: calc(var(--opc-chat-input-action-size) + var(--spacing) * 2);
+  max-inline-size: calc(var(--spacing) * 80);
+  min-block-size: calc(var(--opc-chat-input-action-size) + var(--spacing) * 4);
+  padding-block: calc(var(--spacing) * 1.5);
+
+  & .opc-chat-input__editor {
+    margin-inline-end: var(--opc-chat-input-action-space);
+  }
+
+  & textarea.opc-chat-input__editor {
+    inline-size: calc(100% - var(--opc-chat-input-action-space));
+    block-size: var(--opc-chat-input-editor-height);
+  }
+
+  & .opc-chat-input__actions {
+    margin-block-start: 0;
+  }
+
+  & .opc-chat-input__tools {
+    display: none;
+  }
+
+  & .opc-chat-input__action {
+    position: absolute;
+    inset-inline-end: var(--opc-chat-input-padding);
+    inset-block-end: calc(var(--spacing) * 1.75);
+  }
+}
+
+@media (pointer: coarse) {
+  .opc-chat-input { --opc-chat-input-action-size: calc(var(--spacing) * 11); }
+  .opc-chat-input textarea.opc-chat-input__editor { font-size: var(--text-base); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opc-chat-input, .opc-chat-input .opc-chat-input__action { transition: none; }
+}

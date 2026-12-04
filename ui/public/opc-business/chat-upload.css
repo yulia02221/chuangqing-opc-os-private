@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#f6f5f2, #151517);
+  --card: light-dark(#fdfcf9, #222224);
+  --ink: light-dark(#242321, #f0efed);
+  --muted: light-dark(#5e5b57, #aaa6a2);
+  --border: light-dark(#d8d5ce, #3b3a3b);
+  --action: light-dark(#9c382a, #ff9580);
+  --action-ink: light-dark(#fff8f2, #241b17);
+}
+body { margin: 0; background: var(--surface); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+main { max-width: 34rem; margin: 0 auto; padding: 1.25rem; }
+h1 { margin: .125rem 0 .5rem; }
+p { color: var(--muted); }
+form, label { display: grid; gap: .5rem; }
+form { gap: 1rem; }
+input, select, textarea, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: .625rem;
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+}
+textarea { resize: vertical; }
+button { background: var(--action); color: var(--action-ink); border-color: var(--action); font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .65; }

@@ -1,0 +1,27 @@
+{
+  "BootstrappedOS": {
+    "upstream": "PancheI/BootstrappedOS",
+    "revision": "f352090c537b0919c38e4202ec47882b2ac07ad8",
+    "license": "MIT"
+  },
+  "startup-skill": {
+    "upstream": "ferdinandobons/startup-skill",
+    "revision": "a5f97c317b93caedbb49d28f20e9ec283b2ec087",
+    "license": "MIT"
+  },
+  "marketingskills": {
+    "upstream": "coreyhaines31/marketingskills",
+    "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+    "license": "MIT"
+  },
+  "OnePersonCompany": {
+    "upstream": "tashfeenahmed/OnePersonCompany",
+    "revision": "1a7d3a96b5dab89373fe5b7e38465057e32a94b1",
+    "license": "MIT"
+  },
+  "django-crm": {
+    "upstream": "django-crm/django-crm",
+    "revision": "f63fe8cf22bd818cea45427b48ef59da24206ff1",
+    "license": "MIT"
+  }
+}

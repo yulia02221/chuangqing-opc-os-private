@@ -1,0 +1,291 @@
+/* 经营复盘页（Retro.tsx）专用样式，全部取自工作台主题变量 */
+
+.opc-retro-period {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 6px;
+}
+.opc-chip {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--foreground);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.opc-chip:hover {
+  border-color: var(--accent);
+}
+.opc-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.opc-retro-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 12px;
+}
+.opc-retro-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--opc-card-radius, 14px);
+  background: var(--opc-panel-surface, var(--card));
+  padding: 14px 16px;
+}
+.opc-retro-kpi span {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.opc-retro-kpi b {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.opc-retro-kpi small {
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+}
+.opc-retro-kpi em {
+  font-style: normal;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  width: fit-content;
+  font-size: 11.5px;
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-top: 2px;
+}
+.opc-retro-kpi em.good {
+  background: var(--opc-positive-bg);
+  color: var(--opc-positive);
+}
+.opc-retro-kpi em.bad {
+  background: var(--opc-negative-bg);
+  color: var(--opc-negative);
+}
+.opc-retro-kpi em.flat {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.opc-retro-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  padding: 4px 20px 18px;
+}
+.opc-retro-facts h3 {
+  font-size: 12.5px;
+  margin: 10px 0 6px;
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+.opc-retro-facts p {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  padding: 6px 0;
+  margin: 0;
+}
+.opc-retro-facts p b {
+  font-weight: 600;
+}
+.opc-retro-facts .opc-muted,
+.opc-retro-muted {
+  color: var(--muted-foreground);
+  font-size: 12.5px;
+}
+
+.opc-retro-kpt {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  padding: 4px 20px 20px;
+}
+.opc-retro-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--opc-card-radius, 14px);
+  background: var(--opc-panel-surface, var(--card));
+  padding: 14px;
+}
+.opc-retro-col h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  margin: 0;
+}
+.opc-retro-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  min-height: 24px;
+}
+.opc-retro-col li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 10px;
+  background: var(--card);
+}
+.opc-retro-col li button {
+  border: 0;
+  background: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+}
+.opc-retro-col li button:hover {
+  color: var(--opc-negative);
+}
+.opc-retro-add {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+.opc-retro-add textarea {
+  width: 100%;
+  resize: vertical;
+}
+.opc-retro-past {
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.opc-retro-past b {
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+}
+.opc-retro-past p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  flex-wrap: wrap;
+}
+.opc-retro-past p span {
+  flex: 1;
+}
+.opc-retro-past p small {
+  color: var(--muted-foreground);
+}
+.opc-retro-past p button {
+  border: 0;
+  background: none;
+  color: var(--opc-link);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+}
+
+.opc-retro-action-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+.opc-retro-action-form .opc-field {
+  flex: 1 1 260px;
+  margin: 0;
+}
+.opc-retro-action-form .opc-field:nth-child(2) {
+  flex: 0 1 180px;
+}
+.opc-retro-actions {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 20px 18px;
+  margin: 0;
+}
+.opc-retro-actions li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 12px;
+  background: var(--card);
+  font-size: 13px;
+}
+.opc-retro-actions li > span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.opc-retro-actions li > span.done {
+  text-decoration: line-through;
+  color: var(--muted-foreground);
+}
+.opc-retro-actions li > span small {
+  color: var(--muted-foreground);
+  font-size: 11.5px;
+}
+.opc-retro-check {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  color: var(--opc-positive);
+  display: inline-flex;
+}
+.opc-retro-check .ghost {
+  color: var(--muted-foreground);
+}
+.opc-retro-actions li button[aria-label^="删除行动项"] {
+  border: 0;
+  background: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+}
+.opc-retro-actions li button[aria-label^="删除行动项"]:hover {
+  color: var(--opc-negative);
+}
+
+.opc-retro-report {
+  margin: 4px 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 14px 16px;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 320px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+.opc-retro-ai-hint {
+  display: flex;
+  justify-content: flex-end;
+}

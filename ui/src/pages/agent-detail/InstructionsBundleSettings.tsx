@@ -1,0 +1,162 @@
+import { useState } from "react";
+import { ChevronDown, Loader2, Settings2 } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { agentsApi } from "@/api/agents";
+import { Button } from "@/components/ui/button";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Input } from "@/components/ui/input";
+import { AgentPanel } from "@/components/agent-detail/AgentPanels";
+import { queryKeys } from "@/lib/queryKeys";
+
+type Field = "root" | "entry";
+type LoadState =
+  | { kind: "idle" }
+  | { kind: "loading" }
+  | { kind: "loaded"; root: string; entry: string }
+  | { kind: "error"; field: Field | null; message: string };
+
+export function checkExternalProfile(root: string, entry: string): { field: Field; message: string } | null {
+  if (!root.startsWith("/") && !root.startsWith("~")) return { field: "root", message: "请输入以 / 或 ~ 开头的绝对路径。" };
+  if (entry.startsWith("/") || entry.split(/[\\/]/).includes("..")) {
+    return { field: "entry", message: "入口文件必须位于根目录中。" };
+  }
+  return null;
+}
+
+const errorMessage = (error: unknown, fallback: string) => (error instanceof Error && error.message ? error.message : fallback);
+
+export function InstructionsBundleSettings({
+  agentId,
+  agentUrlKey,
+  companyId,
+  mode,
+  rootPath,
+  entryFile,
+  blocked,
+  onSwitched,
+}: {
+  agentId: string;
+  agentUrlKey?: string | null;
+  companyId?: string;
+  mode: "managed" | "external";
+  rootPath: string;
+  entryFile: string;
+  blocked: boolean;
+  onSwitched: () => void;
+}) {
+  const queryClient = useQueryClient();
+  const [root, setRoot] = useState(mode === "external" ? rootPath : "");
+  const [entry, setEntry] = useState(mode === "external" ? entryFile : "");
+  const [load, setLoad] = useState<LoadState>({ kind: "idle" });
+  const busy = load.kind === "loading";
+  const trimmedRoot = root.trim();
+  const trimmedEntry = entry.trim();
+  const unchanged = mode === "external" && trimmedRoot === rootPath && trimmedEntry === entryFile;
+
+  const refresh = async () => {
+    await queryClient.invalidateQueries({ queryKey: queryKeys.agents.instructionsBundle(agentId) });
+    queryClient.invalidateQueries({ queryKey: queryKeys.agents.detail(agentId) });
+    if (agentUrlKey) queryClient.invalidateQueries({ queryKey: queryKeys.agents.detail(agentUrlKey) });
+  };
+
+  const edit = (setter: (value: string) => void) => (value: string) => {
+    setter(value);
+    if (!busy) setLoad({ kind: "idle" });
+  };
+
+  const loadProfile = async () => {
+    const problem = checkExternalProfile(trimmedRoot, trimmedEntry);
+    if (problem) return setLoad({ kind: "error", ...problem });
+    setLoad({ kind: "loading" });
+    try {
+      await agentsApi.updateInstructionsBundle(
+        agentId,
+        { mode: "external", rootPath: trimmedRoot, entryFile: trimmedEntry, requireExistingEntry: true },
+        companyId,
+      );
+    } catch (error) {
+      setLoad({ kind: "error", field: null, message: errorMessage(error, `无法读取 ${trimmedRoot} 中的 ${trimmedEntry}。`) });
+      return;
+    }
+    await refresh();
+    onSwitched();
+    setLoad({ kind: "loaded", root: trimmedRoot, entry: trimmedEntry });
+  };
+
+  const switchToManaged = async () => {
+    setLoad({ kind: "loading" });
+    try {
+      await agentsApi.updateInstructionsBundle(agentId, { mode: "managed", rootPath: null, entryFile }, companyId);
+      await refresh();
+      onSwitched();
+      setLoad({ kind: "idle" });
+    } catch (error) {
+      setLoad({ kind: "error", field: null, message: errorMessage(error, "无法切换回平台托管的指令包。") });
+    }
+  };
+
+  const invalid = (field: Field) => load.kind === "error" && load.field === field;
+
+  return (
+    <Collapsible defaultOpen={mode === "external"} className="flex flex-col gap-(--agent-detail-module-gap)">
+      <CollapsibleTrigger className="group flex w-fit items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:text-foreground">
+        <Settings2 className="size-4" aria-hidden />
+        高级管理
+        <ChevronDown className="size-4 transition-transform group-data-[state=open]:rotate-180" aria-hidden />
+      </CollapsibleTrigger>
+      <CollapsibleContent data-agent-disclosure>
+        <AgentPanel className="gap-4 p-(--agent-identity-panel-gap)" aria-label="外部目录管理">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-foreground">外部目录管理</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">指定此员工的本地指令目录。切换前，平台会先检查入口文件是否存在。</p>
+          </div>
+          <div className="grid gap-(--agent-detail-module-gap) sm:grid-cols-2">
+            <label className="flex min-w-0 flex-col gap-1.5">
+              <span className="text-xs text-muted-foreground">根目录</span>
+              <Input
+                value={root}
+                onChange={(event) => edit(setRoot)(event.target.value)}
+                disabled={busy || blocked}
+                aria-invalid={invalid("root") || undefined}
+                placeholder="/absolute/path/to/agent/prompts"
+                className="font-mono text-xs"
+              />
+            </label>
+            <label className="flex min-w-0 flex-col gap-1.5">
+              <span className="text-xs text-muted-foreground">入口文件</span>
+              <Input
+                value={entry}
+                onChange={(event) => edit(setEntry)(event.target.value)}
+                disabled={busy || blocked}
+                aria-invalid={invalid("entry") || undefined}
+                placeholder="AGENTS.md"
+                className="font-mono text-xs"
+              />
+            </label>
+          </div>
+          <div className="flex flex-wrap items-center justify-end gap-3">
+            {mode === "external" ? (
+              <Button variant="ghost" size="sm" className="mr-auto -ml-3" onClick={() => void switchToManaged()} disabled={busy || blocked}>
+                使用托管指令包
+              </Button>
+            ) : null}
+            <p role="status" aria-live="polite" className="flex min-w-0 items-center gap-2 text-xs">
+              {blocked ? <span className="text-muted-foreground">请先保存或放弃文件修改。</span> : null}
+              {!blocked && load.kind === "error" ? <span className="text-destructive">{load.message}</span> : null}
+              {!blocked && load.kind === "loaded" ? (
+                <span className="flex items-center gap-2 text-muted-foreground">
+                  <span className="size-1.5 shrink-0 rounded-full bg-(--agent-detail-dot-saved)" aria-hidden />
+                  已从 {load.root} 加载 {load.entry}
+                </span>
+              ) : null}
+            </p>
+            <Button size="sm" onClick={() => void loadProfile()} disabled={!trimmedRoot || !trimmedEntry || busy || blocked || unchanged}>
+              {busy ? <Loader2 className="animate-spin motion-reduce:animate-none" /> : null}
+              {busy ? "正在加载…" : "加载配置"}
+            </Button>
+          </div>
+        </AgentPanel>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+}

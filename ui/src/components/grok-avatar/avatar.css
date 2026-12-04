@@ -1,0 +1,40 @@
+.grok-avatar {
+  --grok-avatar-paper: #f3efe6;
+  --grok-avatar-eye: #161513;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color-scheme: light;
+}
+
+.grok-avatar[data-grok-color="black"] {
+  --grok-avatar-eye: var(--grok-avatar-paper);
+}
+
+.dark .grok-avatar[data-grok-color="black"] {
+  background: var(--grok-avatar-paper);
+  border-radius: 50%;
+}
+
+.grok-avatar-still,
+.grok-avatar-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.grok-avatar-still {
+  transform: scale(var(--grok-avatar-scale));
+}
+
+.grok-avatar-stage,
+.grok-avatar[data-grok-live] .grok-avatar-still {
+  visibility: hidden;
+}
+
+.grok-avatar[data-grok-live] .grok-avatar-stage {
+  visibility: visible;
+}

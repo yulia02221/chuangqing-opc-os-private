@@ -1,0 +1,1 @@
+ALTER TABLE "opc_chat_replies" ADD COLUMN "search_progress" jsonb;

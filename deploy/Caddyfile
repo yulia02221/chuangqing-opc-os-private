@@ -1,0 +1,3 @@
+{$OPC_DOMAIN} {
+	reverse_proxy server:3100
+}
